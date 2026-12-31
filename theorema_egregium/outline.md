@@ -344,8 +344,14 @@ theorema_egregium/
 │   ├── 08-examples.tex
 │   ├── 09-epilogue.tex
 │   └── appendix-hints.tex
-└── figures/                   # added later, when real figures replace the placeholders
+├── figures/                   # added later, when real figures replace the placeholders
+└── verify/                    # SymPy/NumPy checks of every formula (uv project)
+    ├── pyproject.toml, uv.lock
+    ├── geometry.py            # fundamental forms, Christoffel symbols, curvature formulas
+    └── tests/                 # one pytest file per group of sections
 ```
+
+Run the checks from `theorema_egregium/verify/` with `uv run pytest`.
 
 ### Figure Placeholders
 

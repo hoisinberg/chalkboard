@@ -83,3 +83,8 @@ pythontex-files-*/
 
 # Compiled PDFs (uncomment if you don't want to track any PDFs)
 # *.pdf
+
+# Python verification environments
+.venv/
+__pycache__/
+.pytest_cache/
