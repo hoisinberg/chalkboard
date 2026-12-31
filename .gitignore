@@ -1,3 +1,6 @@
+# Out-of-source build directory
+build/
+
 # Core LaTeX intermediate files
 *.aux
 *.lof
