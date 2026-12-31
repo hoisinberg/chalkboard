@@ -13,5 +13,7 @@ $pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -
 $lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 %O %S';
 $xelatex  = 'xelatex  -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 %O %S';
 
-# Keep build artifacts out of source directories
-$out_dir = 'build';
+# Keep intermediate build artifacts in build/ while placing final PDFs alongside .tex files
+$emulate_aux = 1;
+$aux_dir = 'build';
+$out_dir = '.';
