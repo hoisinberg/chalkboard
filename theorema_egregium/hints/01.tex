@@ -1,2 +1,27 @@
 % Owner: writer a. Hints and answers for the exercises in §1.
 \subsection{Curves and Their Gauss Map}
+
+\paragraph{\Cref{ex:s1-ellipse-cycloid}.}
+(a) Using $x' = -a\sin t$, $y' = b\cos t$, $x'' = -a\cos t$, and $y'' = -b\sin t$ in \cref{eq:s1-general-kappa} gives $\kappa(t) = ab/(a^2\sin^2 t + b^2\cos^2 t)^{3/2}$;
+for $a > b > 0$, $\kappa$ is largest at $t = 0, \pi$ ($(\pm a, 0)$, $\kappa_{\max} = a/b^2$) and smallest at $t = \pi/2, 3\pi/2$ ($(0, \pm b)$, $\kappa_{\min} = b/a^2$).
+(b) Here $x'y'' - y'x'' = -r^2(1 - \cos t) = -2r^2\sin^2(t/2)$ and $x'^2 + y'^2 = 4r^2\sin^2(t/2)$, so for $t \in (0, 2\pi)$ (where $\sin(t/2) > 0$) we get $\kappa(t) = -1/\bigl(4r\sin(t/2)\bigr)$;
+at $t = 0, 2\pi$ the velocity $\gamma'(t) = (0, 0)$ vanishes, so the curve has non-regular cusps.
+
+\paragraph{\Cref{ex:s1-general-graph-formulas}.}
+(a) Differentiating $\theta(x) = \arctan f'(x)$ gives $\dv{\theta}{x} = f''(x)/(1 + f'(x)^2)$, and dividing by $\dv{s}{x} = \sqrt{1 + f'(x)^2}$ yields \cref{eq:s1-graph-kappa}.
+(b) The chain rule gives $\cos\theta\,\dv{}{t}(\sin\theta) - \sin\theta\,\dv{}{t}(\cos\theta) = (\cos^2\theta + \sin^2\theta)\,\dv{\theta}{t} = \dv{\theta}{t}$;
+substituting $\cos\theta = x'/v$ and $\sin\theta = y'/v$ with $v = \sqrt{x'^2 + y'^2}$ gives $\dv{\theta}{t} = (x'y'' - y'x'')/v^2$, and dividing by $\dv{s}{t} = v$ yields \cref{eq:s1-general-kappa}.
+
+\paragraph{\Cref{ex:s1-normal-derivative}.}
+Differentiating $\nu\cdot\nu = 1$ gives $\nu'\cdot\nu = 0$, so $\nu'(s) = (\nu'(s)\cdot T(s))\,T(s)$ in the orthonormal basis $(T, \nu)$;
+differentiating $T\cdot\nu = 0$ gives $\nu'\cdot T = -T'\cdot\nu = -\kappa(s)$, whence $\nu'(s) = -\kappa(s)\,T(s)$.
+
+\paragraph{\Cref{ex:s1-constant-curvature}.}
+By \cref{eq:normal-turning}, $\mathbf{c}'(s) = T(s) + \frac{1}{\kappa_0}(-\kappa_0 T(s)) = (0, 0)$, so $\mathbf{c}(s) = \mathbf{c}_0$ is constant on $I$ and $\abs{\gamma(s) - \mathbf{c}_0} = \abs{-\nu(s)/\kappa_0} = 1/\abs{\kappa_0}$.
+Integrating $T(s) = (\cos(\kappa_0 s + \theta_0), \sin(\kappa_0 s + \theta_0))$ shows that $\gamma(\R)$ covers the whole circle when $I = \R$.
+
+\paragraph{\Cref{ex:s1-total-curvature}.}
+(a) If $\nu(s_1) = \nu(s_2) = \mathbf{u}$ for $s_1 \neq s_2$ in $[0, L)$, adding $(\gamma(s_2) - \gamma(s_1))\cdot\mathbf{u} > 0$ and $(\gamma(s_1) - \gamma(s_2))\cdot\mathbf{u} > 0$ gives $0 > 0$;
+and $0 < (\gamma(s_0 + h) - \gamma(s_0))\cdot\nu(s_0) = \tfrac{1}{2}h^2\kappa(s_0) + o(h^2)$ for small $h \neq 0$ forces $\kappa(s_0) \ge 0$.
+(b) Thus $\theta'(s) = \kappa(s) \ge 0$, and $T(L) = T(0)$ gives $\theta(L) - \theta(0) = 2\pi k$ with $k \in \Z_{\ge 0}$;
+injectivity of $\nu$ excludes $k = 0$ ($\theta$ constant) and $k \ge 2$ ($\theta(s_1) = \theta(0) + 2\pi$ for some $s_1 \in (0, L)$ by the intermediate value theorem), leaving $k = 1$, $\int_0^L \kappa\,\dd s = 2\pi$, and $\nu([0, L)) = S^1$.

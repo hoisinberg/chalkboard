@@ -1,2 +1,225 @@
 % Owner: writer a. Draft according to outline.md §1 and drafting-guide.md.
 \section{Curves and Their Gauss Map}\label{sec:curves}
+
+Before tackling surfaces in $\R^3$, we ask what curvature means for a curve in the plane $\R^2$,
+and whether a one-dimensional creature living inside the curve could ever detect it.
+We define the curvature of a plane curve by tracking how fast its unit normal vector turns on the unit circle.
+This is the exact viewpoint Gauss generalized to surfaces in \cref{sec:gauss-map},
+and building it in one dimension makes the two-dimensional construction feel completely natural.
+
+\subsection{Arc length and the Gauss map}\label{sec:s1-gauss-map}
+
+A \emph{smooth plane curve} is a smooth map $\gamma\colon I \to \R^2$, written $\gamma(t) = (x(t), y(t))$ on an open interval $I \subset \R$;
+it is \emph{regular} if its velocity $\gamma'(t) = (x'(t), y'(t))$ never vanishes on $I$, so that the curve has a well-defined tangent line everywhere.
+Because the speed $\abs{\gamma'(t)} = \sqrt{x'(t)^2 + y'(t)^2}$ depends on how rapidly we traverse the curve rather than on its shape,
+we fix $t_0 \in I$ and introduce the \emph{arc-length function}
+\begin{equation}\label{eq:s1-arclength}
+  s(t) = \int_{t_0}^t \abs{\gamma'(u)}\,\dd u = \int_{t_0}^t \sqrt{x'(u)^2 + y'(u)^2}\,\dd u.
+\end{equation}
+Regularity gives $\dv{s}{t} = \abs{\gamma'(t)} > 0$, so $s(t)$ is strictly increasing and has a smooth inverse $t(s)$.
+Reparametrizing by $s$ (and still writing $\gamma(s) = (x(s), y(s))$) makes $\gamma$ move at unit speed: $\abs{\gamma'(s)} = 1$ everywhere.
+
+At each point of an arc-length parametrized plane curve $\gamma(s)$, we form a positively oriented orthonormal basis $(T(s), \nu(s))$ of $\R^2$ consisting of
+the \emph{unit tangent} $T(s) = \gamma'(s)$ and the \emph{unit normal} $\nu(s)$ obtained by rotating $T(s)$ counterclockwise by $+90^\circ$:
+\begin{equation}\label{eq:s1-unit-normal}
+  T(s) = \bigl(x'(s),\, y'(s)\bigr),
+  \qquad
+  \nu(s) = \bigl(-y'(s),\, x'(s)\bigr).
+\end{equation}
+Notice that $\nu$ points to the left of the direction of travel, and reversing orientation ($s \mapsto -s$) flips both $T$ and $\nu$.
+
+Since $\abs{\nu(s)} = 1$, translating the tail of each normal vector to the origin places its tip on the unit circle $S^1 = \set{(u,v) \in \R^2 : u^2 + v^2 = 1}$.
+The resulting map $\nu\colon I \to S^1$, $s \mapsto \nu(s)$, is the \emph{Gauss map} of the curve (\cref{fig:s1-curve-gauss-map}).
+Along a nearly straight stretch of $\gamma$, $\nu(s)$ barely moves on $S^1$; around a tight bend, $\nu(s)$ sweeps rapidly along $S^1$.
+
+\figureplaceholder{fig:s1-curve-gauss-map}%
+{A plane curve $\gamma(s)$ with its unit normals $\nu(s)$, and their images under the Gauss map on the unit circle $S^1$.}%
+{Two panels side by side. Left: a smooth oriented plane curve $\gamma(s)$ with a gently curved segment
+$[s_1, s_2]$ and a sharply bent segment $[s_3, s_4]$ of equal arc length, marked with tick marks, unit
+tangent arrows $T(s_i)$ in gray, and unit normal arrows $\nu(s_i)$ (rotated $+90^\circ$ from $T$) in
+two accent colors for the two segments. Right: the unit circle $S^1$ centered at the origin, showing
+the translated normal vectors $\nu(s_i)$ as radii and highlighting the short image arc $\nu([s_1, s_2])$
+versus the much longer image arc $\nu([s_3, s_4])$ on $S^1$. Tool: TikZ.}
+
+\subsection{Signed curvature}\label{sec:s1-signed-curvature}
+
+Because $x'(s)^2 + y'(s)^2 = 1$, local inverse-trigonometric formulas
+($\arctan(y'/x')$ where $x' > 0$, $\pi + \arctan(y'/x')$ where $x' < 0$,
+$\tfrac{\pi}{2} - \arctan(x'/y')$ where $y' > 0$, and $-\tfrac{\pi}{2} - \arctan(x'/y')$ where $y' < 0$)
+piece together along $I$ to define a smooth \emph{turning-angle function} $\theta\colon I \to \R$, unique up to an integer multiple of $2\pi$, such that
+\begin{equation}\label{eq:s1-angle-frame}
+  T(s) = \bigl(\cos\theta(s),\, \sin\theta(s)\bigr),
+  \qquad
+  \nu(s) = \bigl(\cos(\theta(s) + \tfrac{\pi}{2}),\, \sin(\theta(s) + \tfrac{\pi}{2})\bigr)
+         = \bigl(-\sin\theta(s),\, \cos\theta(s)\bigr).
+\end{equation}
+On the unit circle $S^1$, the image $\nu(s)$ sits at polar angle $\theta(s) + \tfrac{\pi}{2}$.
+Over a small increment $\Delta s > 0$, the curve segment has length $\Delta s$ while $\nu$ turns through the signed angle $\theta(s + \Delta s) - \theta(s)$ on $S^1$.
+Since $S^1$ has radius~$1$, this angle is the \emph{signed arc length} of $\nu([s, s + \Delta s])$ on $S^1$ (for small $\Delta s$),
+taken positive when $\nu$ moves counterclockwise on $S^1$ (the curve bends left, toward $\nu$) and negative when $\nu$ moves clockwise (the curve bends right, away from $\nu$).
+
+\begin{definition}\label{def:signed-curvature}
+Let $\gamma\colon I \to \R^2$ be a smooth curve parametrized by arc length $s$, with turning angle $\theta(s)$ as in \cref{eq:s1-angle-frame}.
+The \emph{signed curvature} of $\gamma$ at $s$ is the limiting ratio of signed arc length on $S^1$ under the Gauss map to arc length on $\gamma$:
+\[
+  \kappa(s)
+  = \lim_{\Delta s \to 0} \frac{\text{signed length of }\nu([s, s + \Delta s])\text{ on }S^1}{\Delta s}
+  = \lim_{\Delta s \to 0} \frac{\theta(s + \Delta s) - \theta(s)}{\Delta s}
+  = \dv{\theta}{s}(s).
+\]
+\end{definition}
+
+Adding $2\pi k$ to $\theta(s)$ does not affect $\dv{\theta}{s}$, so $\kappa(s)$ is well defined;
+reversing orientation ($s \mapsto -s$) flips the sign of $\kappa(s)$ while preserving $\abs{\kappa(s)}$.
+
+\begin{proposition}\label{prop:s1-frenet}
+For a smooth plane curve $\gamma\colon I \to \R^2$ parametrized by arc length $s$,
+\begin{align}
+  T'(s)   &= \kappa(s)\,\nu(s), \label{eq:s1-tangent-turning} \\
+  \nu'(s) &= -\kappa(s)\,T(s). \label{eq:normal-turning}
+\end{align}
+In particular, $\kappa(s) = T'(s)\cdot\nu(s) = \gamma''(s)\cdot\nu(s)$.
+\end{proposition}
+
+\begin{proof}
+Differentiating \cref{eq:s1-angle-frame} with respect to $s$ by the chain rule and substituting $\theta'(s) = \kappa(s)$ gives
+\begin{align*}
+  T'(s)   &= \theta'(s)\bigl(-\sin\theta(s),\, \cos\theta(s)\bigr) = \kappa(s)\,\nu(s), \\
+  \nu'(s) &= \theta'(s)\bigl(-\cos\theta(s),\, -\sin\theta(s)\bigr) = -\kappa(s)\,T(s).
+\end{align*}
+Taking the dot product of \cref{eq:s1-tangent-turning} with the unit vector $\nu(s)$ and using $T(s) = \gamma'(s)$ yields $\kappa(s) = T'(s)\cdot\nu(s) = \gamma''(s)\cdot\nu(s)$.
+\end{proof}
+
+Keep \cref{eq:normal-turning} in mind: because $\nu(s)$ is a unit vector, $\nu'(s)$ is perpendicular to $\nu(s)$ (\cref{ex:s1-normal-derivative}) and hence proportional to $T(s)$, with $-\kappa(s)$ as the proportionality factor.
+On a surface in $\R^3$, the derivatives of the unit normal $\vn$ likewise lie in the tangent plane, and the shape operator $S = -d\vn$ will generalize multiplication by $\kappa$ (\cref{sec:shape-operator}).
+
+\subsection{General parametrizations and examples}\label{sec:s1-formulas-examples}
+
+Explicit arc-length parametrizations are rare: even for an ellipse or a parabola, the arc-length integral in \cref{eq:s1-arclength} has no elementary inverse.
+The chain rule lets us compute $\kappa$ directly in any regular parameter $t$.
+
+\begin{proposition}\label{prop:s1-curvature-formulas}
+Let $\gamma\colon I \to \R^2$, $\gamma(t) = (x(t), y(t))$, be a smooth regular plane curve, where primes denote $\dd/\dd t$.
+Its signed curvature at $\gamma(t)$ is
+\begin{equation}\label{eq:s1-general-kappa}
+  \kappa(t) = \frac{x'(t)y''(t) - y'(t)x''(t)}{\bigl(x'(t)^2 + y'(t)^2\bigr)^{3/2}}.
+\end{equation}
+In particular, for the graph $\gamma(x) = (x, f(x))$ of a smooth function $f\colon I \to \R$ oriented with increasing $x$,
+\begin{equation}\label{eq:s1-graph-kappa}
+  \kappa(x) = \frac{f''(x)}{\bigl(1 + f'(x)^2\bigr)^{3/2}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $s(t)$ be the arc-length function of \cref{eq:s1-arclength}, with speed $v(t) = \dv{s}{t} = \sqrt{x'(t)^2 + y'(t)^2} > 0$.
+Since $\gamma'(t) = \dv{\gamma}{s}\dv{s}{t} = v(t)\,T(s(t))$, we have $T = (x', y')/v$ and $\nu = (-y', x')/v$.
+Differentiating $\gamma'(t) = v(t)\,T(s(t))$ with respect to $t$ and applying $\dv{T}{s} = \kappa\,\nu$ from \cref{prop:s1-frenet} gives
+\[
+  \gamma''(t)
+  = v'(t)\,T(s(t)) + v(t)\,\dv{T}{s}\dv{s}{t}
+  = v'(t)\,T(s(t)) + v(t)^2\kappa(t)\,\nu(s(t)).
+\]
+Since $T\cdot\nu = 0$ and $\nu\cdot\nu = 1$, dotting with $\nu$ eliminates the tangential acceleration $v'(t)\,T$ and leaves $\gamma''(t)\cdot\nu = v(t)^2\kappa(t)$, so
+\[
+  \kappa(t)
+  = \frac{\gamma''(t)\cdot\nu(s(t))}{v(t)^2}
+  = \frac{-x''(t)y'(t) + y''(t)x'(t)}{v(t)^3}
+  = \frac{x'(t)y''(t) - y'(t)x''(t)}{\bigl(x'(t)^2 + y'(t)^2\bigr)^{3/2}}.
+\]
+Setting $\gamma(x) = (x, f(x))$ gives $x' = 1$, $x'' = 0$, $y' = f'(x)$, and $y'' = f''(x)$ (regular since $1 + f'(x)^2 \ge 1$), reducing \cref{eq:s1-general-kappa} to \cref{eq:s1-graph-kappa}.
+\end{proof}
+
+\begin{example}[Straight line]\label{exm:s1-line}
+For $\gamma(t) = (x_0 + at,\, y_0 + bt)$ with $(a, b) \neq (0, 0)$, we have $x'' = y'' = 0$, so $\kappa(t) = 0$ everywhere.
+Equivalently, $\nu(t) = (-b, a)/\sqrt{a^2 + b^2}$ is constant: the Gauss map sends the whole line to one point on $S^1$.
+\end{example}
+
+\begin{example}[Circle of radius $r$]\label{exm:s1-circle}
+Parametrize the circle of radius $r > 0$ counterclockwise by $\gamma(t) = (r\cos t, r\sin t)$.
+Then $x' = -r\sin t$, $y' = r\cos t$, $x'' = -r\cos t$, and $y'' = -r\sin t$, so $x'^2 + y'^2 = r^2$, $x'y'' - y'x'' = r^2$, and \cref{eq:s1-general-kappa} gives $\kappa(t) = r^2/r^3 = 1/r$.
+Directly from \cref{def:signed-curvature}, an arc of parameter width $\Delta t > 0$ has length $r\,\Delta t$, while its inward normal $\nu(t) = (-\cos t, -\sin t)$ sweeps counterclockwise through angle $\Delta t$ on $S^1$, giving the ratio $\Delta t/(r\,\Delta t) = 1/r$ (or $-1/r$ if traversed clockwise).
+Conversely, circles are the only plane curves of constant nonzero curvature (\cref{ex:s1-constant-curvature}).
+\end{example}
+
+\begin{example}[Parabola]\label{exm:s1-parabola}
+For the parabola $y = ax^2$ ($a > 0$), we have $f'(x) = 2ax$ and $f''(x) = 2a$, so \cref{eq:s1-graph-kappa} gives
+\[
+  \kappa(x) = \frac{2a}{\bigl(1 + 4a^2 x^2\bigr)^{3/2}}.
+\]
+Although $f''(x) = 2a$ is constant, the denominator $(1 + f'^2)^{3/2}$ captures the true geometry: curvature peaks at the vertex $x = 0$ with $\kappa(0) = 2a$, and decays to $0$ as $\abs{x} \to \infty$ where the arms straighten out.
+\end{example}
+
+\subsection{Intrinsic versus extrinsic, space curves, and total curvature}\label{sec:s1-extrinsic-space}
+
+Can our one-dimensional inhabitant detect $\kappa$?
+
+\begin{remark}[Curvature of curves is extrinsic]\label{rem:curves-extrinsic}
+A creature living inside a smooth regular curve $\gamma$ cannot see the surrounding plane and can measure only arc length along $\gamma$.
+When $\gamma$ is parametrized by arc length $s$ on an interval $I = (a, b)$, the map $s \mapsto \gamma(s)$ matches $(a, b) \subset \R$ to the curve so that the distance along $\gamma$ between $\gamma(s_1)$ and $\gamma(s_2)$ is $\abs{s_2 - s_1}$, identical to the distance on the straight line.
+In the sense made precise in \cref{sec:surfaces}, every smooth regular curve is \emph{locally isometric} to a line:
+just as an inextensible string can lie straight ($\kappa = 0$) or coil into a circle ($\kappa = 1/r$) without changing any distance along the string,
+a one-dimensional inhabitant cannot distinguish a circle from a line.
+Curvature of curves is always \emph{extrinsic}.
+\end{remark}
+
+Two final observations prepare for the surface theory ahead.
+First, to study curves traced on a surface in $\R^3$ (\cref{sec:shape-operator}), let $\gamma\colon I \to \R^3$ be a smooth regular \emph{space curve} parametrized by arc length $s$.
+Its unit tangent $T(s) = \gamma'(s) \in \R^3$ still satisfies $T\cdot T = 1$ and hence $T'(s)\cdot T(s) = 0$,
+but in $\R^3$ an entire circle of unit vectors is perpendicular to $T(s)$, so there is no canonical $+90^\circ$ rotation and no sign for curvature.
+We therefore define the (unsigned) \emph{curvature of a space curve} by
+\begin{equation}\label{eq:s1-space-curvature}
+  \kappa(s) = \abs{T'(s)} = \abs{\gamma''(s)} \ge 0.
+\end{equation}
+Where $\kappa(s) > 0$, the unit vector $\mathbf{p}(s) = T'(s)/\kappa(s)$ is the \emph{principal normal}, satisfying $\gamma''(s) = \kappa(s)\,\mathbf{p}(s)$ (needed for Meusnier's theorem, \cref{thm:meusnier});
+for a plane curve viewed in $\R^3$, \cref{eq:s1-tangent-turning} gives $\abs{T'(s)} = \abs{\kappa_{\text{signed}}(s)}$.
+
+\begin{remark}[Total curvature of a closed curve]\label{rem:s1-total-curvature}
+While $\kappa(s)$ can be changed locally by bending, its integral around a closed curve is rigid.
+Along a positively oriented simple closed smooth convex curve $\gamma$ of length $L$,
+the Gauss map $\nu(s)$ wraps counterclockwise once around $S^1$ as $s$ runs from $0$ to $L$, sweeping out the full circumference of $S^1$ (\cref{ex:s1-total-curvature}):
+\begin{equation}\label{eq:s1-total-curvature}
+  \int_0^L \kappa(s)\,\dd s = 2\pi.
+\end{equation}
+Deforming a circle into a thin ellipse concentrates curvature at the ends without altering the total curvature in \cref{eq:s1-total-curvature}.
+For surfaces, the analogous integral $\iint K\,\dd A$ leads to the Gauss--Bonnet theorem previewed in \cref{sec:epilogue}.
+\end{remark}
+
+With curves and their Gauss map in place, we turn in \cref{sec:surfaces} to surfaces in $\R^3$ and make precise what a two-dimensional inhabitant \emph{can} measure.
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s1-ellipse-cycloid}
+Compute the signed curvature $\kappa(t)$ for:
+\begin{enumerate}[label={(\alph*)},nosep]
+  \item the ellipse $\gamma(t) = (a\cos t, b\sin t)$ with $a > b > 0$, $t \in [0, 2\pi]$, finding where $\kappa(t)$ is largest and smallest;
+  \item one open arch of the cycloid $\gamma(t) = \bigl(r(t - \sin t),\, r(1 - \cos t)\bigr)$ with $r > 0$ and $t \in (0, 2\pi)$.
+    Why must $t = 0$ and $t = 2\pi$ be excluded?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:s1-general-graph-formulas}
+Re-derive \cref{prop:s1-curvature-formulas} directly from $\kappa = \dv{\theta}{s}$ without decomposing $\gamma''$:
+\begin{enumerate}[label={(\alph*)},nosep]
+  \item For a smooth graph $y = f(x)$, differentiate $\theta(x) = \arctan f'(x)$ and divide by $\dv{s}{x}$ to get \cref{eq:s1-graph-kappa}.
+  \item For a regular curve $\gamma(t) = (x(t), y(t))$, write $(\cos\theta, \sin\theta) = \gamma'(t)/\abs{\gamma'(t)}$, verify the identity $\dv{\theta}{t} = \cos\theta\,\dv{}{t}(\sin\theta) - \sin\theta\,\dv{}{t}(\cos\theta)$, and divide by $\dv{s}{t}$ to get \cref{eq:s1-general-kappa}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:s1-normal-derivative}
+Prove \cref{eq:normal-turning}, $\nu'(s) = -\kappa(s)\,T(s)$, without choosing an angle $\theta(s)$:
+differentiate $\nu\cdot\nu = 1$ to show $\nu'$ is a multiple of $T$, and differentiate $T\cdot\nu = 0$ using $T'\cdot\nu = \kappa$ to find the coefficient.
+\end{exercise}
+
+\begin{exercise}\label{ex:s1-constant-curvature}
+Let $\gamma\colon I \to \R^2$ be a smooth arc-length parametrized curve with constant nonzero signed curvature $\kappa(s) = \kappa_0 \neq 0$.
+Differentiate $\mathbf{c}(s) = \gamma(s) + \frac{1}{\kappa_0}\,\nu(s)$ via \cref{eq:normal-turning} to show that $\gamma$ traces an arc of a circle of radius $1/\abs{\kappa_0}$ (and the full circle if $I = \R$).
+\end{exercise}
+
+\begin{exercise}\label{ex:s1-total-curvature}
+Let $\gamma\colon [0, L] \to \R^2$ be a smooth closed arc-length parametrized curve ($\gamma^{(k)}(L) = \gamma^{(k)}(0)$ for all $k \ge 0$) that is positively oriented and \emph{strictly convex}:
+$(\gamma(s) - \gamma(s_0))\cdot\nu(s_0) > 0$ whenever $s, s_0 \in [0, L)$ and $s \neq s_0$.
+\begin{enumerate}[label={(\alph*)},nosep]
+  \item Show that $\nu\colon [0, L) \to S^1$ is injective, and expand $\gamma(s_0 + h)$ to second order at $h = 0$ to deduce $\kappa(s_0) \ge 0$.
+  \item Show that the turning angle $\theta(s)$ is nondecreasing with $\theta(L) - \theta(0) = 2\pi$, so $\int_0^L \kappa(s)\,\dd s = 2\pi$ and $\nu([0, L)) = S^1$.
+\end{enumerate}
+\end{exercise}

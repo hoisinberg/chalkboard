@@ -1,2 +1,114 @@
 % Owner: writer e. Draft according to outline.md §8 and drafting-guide.md.
 \section{Examples Revisited Intrinsically}\label{sec:examples-intrinsic}
+
+In \cref{sec:egregium} we proved the Theorema Egregium (\cref{thm:egregium}): Gaussian curvature $K$ depends only on the first fundamental form $\I = E\,du^2 + 2F\,du\,dv + G\,dv^2$ (\cref{def:first-fundamental-form}) and its first and second partial derivatives.
+When the coordinate grid is orthogonal ($F = 0$), the Gauss equation (\cref{eq:gauss-equation}) simplifies to \cref{cor:orthogonal}:
+\[
+  K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right].
+\]
+Let us now put this intrinsic formula to work on our gallery of surfaces from \cref{sec:surfaces,sec:gauss-map,sec:shape-operator}.
+A two-dimensional inhabitant who measures only $E$, $F$, and $G$---with no access to $\R^3$ or $\vn$---recovers every extrinsic curvature we found earlier and resolves the bending puzzles from \cref{sec:intro}.
+
+\begin{example}[Sphere]\label{exm:s8-sphere}
+In longitude-latitude coordinates $(u,v) \in (0, 2\pi) \times (-\pi/2, \pi/2)$ (with latitude $v$ often denoted $\varphi$), the sphere of radius $r > 0$ is $\vx(u,v) = r(\cos v\cos u, \cos v\sin u, \sin v)$ (\cref{sec:surfaces}), which has
+\[
+  E = r^2\cos^2 v, \qquad F = 0, \qquad G = r^2, \qquad \sqrt{EG} = r^2\cos v
+\]
+since $\cos v > 0$ on $(-\pi/2, \pi/2)$.
+Here $G_u = 0$ and $E_v = -2r^2\cos v\sin v$, so $E_v/\sqrt{EG} = -2\sin v$ and $(E_v/\sqrt{EG})_v = -2\cos v$.
+Substituting into \cref{cor:orthogonal} gives
+\[
+  K = -\frac{1}{2r^2\cos v}(-2\cos v + 0) = \frac{1}{r^2},
+\]
+matching \cref{sec:gauss-map} without choosing an outward or inward normal (and covering the coordinate singularities at the poles $v = \pm\pi/2$ by a rotated patch gives $K = 1/r^2$ everywhere).
+Intrinsically, the inhabitant detects that latitude circles of circumference $2\pi r\cos v$ shrink at an accelerating rate toward the poles.
+\end{example}
+
+\begin{example}[Torus]\label{exm:s8-torus}
+For the torus $\vx(u,v) = \bigl((R + r\cos v)\cos u, (R + r\cos v)\sin u, r\sin v\bigr)$ with $R > r > 0$, we have $R + r\cos v > 0$ everywhere and
+\[
+  E = (R + r\cos v)^2, \qquad F = 0, \qquad G = r^2, \qquad \sqrt{EG} = r(R + r\cos v).
+\]
+Again $G_u = 0$, while $E_v = -2r(R + r\cos v)\sin v$; the factor $R + r\cos v$ cancels in $E_v/\sqrt{EG} = -2\sin v$, so $(E_v/\sqrt{EG})_v = -2\cos v$ and \cref{cor:orthogonal} yields
+\[
+  K = -\frac{1}{2r(R + r\cos v)}(-2\cos v + 0) = \frac{\cos v}{r(R + r\cos v)},
+\]
+recovering \cref{eq:torus-K} from \cref{sec:shape-operator}.
+Purely by tracking the circumferences $2\pi(R + r\cos v)$ of the $u$-circles, the inhabitant separates the outer elliptic region ($K > 0$, $\cos v > 0$) from the inner hyperbolic region ($K < 0$, $\cos v < 0$) along the top and bottom parabolic circles ($K = 0$, $\cos v = 0$).
+\end{example}
+
+\paragraph{Plane, cylinder, and cone.}
+In \cref{sec:surfaces} we saw that a cylinder and a cone (away from its apex) unroll isometrically onto the plane (\cref{def:isometry,prop:isometry-efg}), so \cref{thm:egregium} requires $K = 0$ for all three:
+\begin{itemize}
+  \item For the \textbf{plane} $\vx(u,v) = (u,v,0)$ ($E = G = 1$, $F = 0$) and the \textbf{cylinder} $\vx(u,v) = (r\cos u, r\sin u, v)$ ($E = r^2$, $F = 0$, $G = 1$), $E$ and $G$ are constant, so $E_v = G_u = 0$ and \cref{cor:orthogonal} gives $K = 0$ immediately (even though the cylinder has extrinsic mean curvature $H = \pm 1/(2r) \neq 0$).
+  \item For the \textbf{cone} $\vx(u,v) = (v\cos u, v\sin u, v)$ on the regular domain $v > 0$, we find $E = v^2$, $F = 0$, and $G = 2$.
+    Here $E$ varies and the Christoffel symbols are nonzero (setting $\rho = \sqrt{2}\,v$ and $\theta = u/\sqrt{2}$ recovers the planar polar metric $d\rho^2 + \rho^2\,d\theta^2$ of \cref{sec:christoffel}).
+    Yet $\sqrt{EG} = \sqrt{2}\,v$, so $E_v/\sqrt{EG} = 2v/(\sqrt{2}\,v) = \sqrt{2}$ is constant, $(E_v/\sqrt{EG})_v = 0$, and \cref{cor:orthogonal} confirms $K = 0$.
+\end{itemize}
+
+\paragraph{Catenoid and helicoid.}
+A deeper test comes from an isometric pair with variable negative curvature (\cref{sec:surfaces}):
+\[
+  \vx_{\mathrm{cat}}(u,v) = (\cosh v\cos u, \cosh v\sin u, v), \qquad
+  \vx_{\mathrm{hel}}(u,v) = (\sinh v\cos u, \sinh v\sin u, u).
+\]
+One is a surface of revolution containing no straight lines; the other is ruled by horizontal lines $u = \text{constant}$.
+Yet both share the metric $\I = \cosh^2 v\,(du^2 + dv^2)$ (\cref{eq:catenoid-helicoid-metric}), with $E = G = \cosh^2 v$ and $F = 0$.
+Since $\sqrt{EG} = \cosh^2 v$, $G_u = 0$, and $E_v/\sqrt{EG} = (2\cosh v\sinh v)/\cosh^2 v = 2\tanh v$, differentiating once more gives $(E_v/\sqrt{EG})_v = 2/\cosh^2 v$, and \cref{cor:orthogonal} settles both surfaces in one line:
+\[
+  K = -\frac{1}{2\cosh^2 v}\left(\frac{2}{\cosh^2 v} + 0\right) = -\frac{1}{\cosh^4 v}.
+\]
+How does this square with \cref{sec:gauss-map}?
+At each $(u,v)$, their unit normals $\vn_{\mathrm{cat}} = (\cos u, \sin u, -\sinh v)/\cosh v$ and $\vn_{\mathrm{hel}} = (-\sin u, \cos u, -\sinh v)/\cosh v$ differ by a $+90^\circ$ rotation about the $z$-axis on $S^2$, so corresponding small parameter regions sweep out congruent spherical images of equal signed area.
+Globally, as $u$ increases, the catenoid closes with period $2\pi$ while the helicoid climbs forever, and their second fundamental forms $\II_{\mathrm{cat}} = -du^2 + dv^2$ and $\II_{\mathrm{hel}} = 2\,du\,dv$ look totally unalike; yet both have $LN - M^2 = -1$, giving the same signed area ratio $-1/\cosh^4 v$ (\cref{prop:gauss-map-area,eq:K-LMN}).
+
+\figureplaceholder{fig:s8-catenoid-helicoid-deformation}{Isometric bending of a cut catenoid ($\alpha = 0$) into one turn of a helicoid ($\alpha = \pi/2$).}{Four side-by-side pgfplots 3D surface plots from a fixed viewpoint for $\alpha = 0, \pi/6, \pi/3, \pi/2$ showing $\vx_\alpha(u,v)$ on $(-\pi,\pi) \times [-1.5,1.5]$, with blue $u$-curves and orange $v$-curves illustrating circular parallels and catenary meridians untwisting into helices and straight rulings while grid lengths and right angles remain invariant.}
+
+In fact, cutting the catenoid open along $u = \pm\pi$ lets us bend it continuously into one turn of a helicoid through local isometries (\cref{fig:s8-catenoid-helicoid-deformation}).
+For $\alpha \in [0, \pi/2]$ and $(u,v) \in (-\pi,\pi) \times \R$, set
+\begin{equation}\label{eq:s8-catenoid-helicoid-family}
+  \vx_\alpha(u,v)
+  = \cos\alpha\,(\cosh v\cos u,\ \cosh v\sin u,\ v)
+  + \sin\alpha\,(\sinh v\sin u,\ -\sinh v\cos u,\ u).
+\end{equation}
+Here $\vx_0 = \vx_{\mathrm{cat}}$, while $\vx_{\pi/2}(u,v) = (\sinh v\sin u, -\sinh v\cos u, u)$ is $\vx_{\mathrm{hel}}$ rotated by $-90^\circ$ about the $z$-axis.
+Writing $\mathbf{a}(u,v)$ and $\mathbf{b}(u,v)$ for the two vectors in \cref{eq:s8-catenoid-helicoid-family}, direct differentiation shows $\mathbf{b}_u = \mathbf{a}_v$ and $\mathbf{b}_v = -\mathbf{a}_u$, whence
+\[
+  (\vx_\alpha)_u = \cos\alpha\,\mathbf{a}_u + \sin\alpha\,\mathbf{a}_v, \qquad
+  (\vx_\alpha)_v = -\sin\alpha\,\mathbf{a}_u + \cos\alpha\,\mathbf{a}_v.
+\]
+Because $\mathbf{a}_u$ and $\mathbf{a}_v$ are orthogonal vectors of equal length $\cosh v$, rotating them by $\alpha$ inside their own plane preserves both lengths and orthogonality!
+Hence $E_\alpha = G_\alpha = \cosh^2 v$, $F_\alpha = 0$, and $(\vx_\alpha)_u \times (\vx_\alpha)_v = \mathbf{a}_u \times \mathbf{a}_v \neq \mathbf{0}$ for every $\alpha \in [0, \pi/2]$: each $\vx_\alpha$ is a regular patch isometric to $\vx_0$ (\cref{prop:isometry-efg}) with the $\alpha$-independent normal $\vn_\alpha = \vn_{\mathrm{cat}}$.
+(Moreover, $\II_\alpha = -\cos\alpha\,du^2 + 2\sin\alpha\,du\,dv + \cos\alpha\,dv^2$, so every $\vx_\alpha$ is a minimal surface with $H_\alpha = 0$, interpolating between the two minimal surfaces of \textcite{meusnier1785}.)
+
+\paragraph{The pizza payoff.}
+Finally, return to the pizza slice from \cref{sec:intro} (\cref{fig:s8-pizza-slice}).
+Bending a thin slice without stretching or tearing is a local isometry (\cref{def:isometry}).
+Because the slice starts flat in the box with $K = 0$, \cref{thm:egregium} forces $K = \kappa_1\kappa_2 = 0$ (\cref{def:principal-curvatures}) in every bent position.
+Held flat at the crust ($\kappa_1 = 0$), the slice is free to curve lengthwise ($\kappa_2 \neq 0$) and droop like a cylinder.
+Folding the crust into a U-shape makes the transverse principal curvature nonzero ($\kappa_1 \neq 0$), so $\kappa_1\kappa_2 = 0$ forces $\kappa_2 = 0$ along the perpendicular lengthwise direction: the slice cannot droop toward the tip without acquiring $K \neq 0$ and stretching the dough.
+The same principle stiffens corrugated roofs and curved tape measures---and in \cref{sec:epilogue}, turning from $K = 0$ to $K = 1/r^2 \neq 0$ explains why every flat world map must distort.
+
+\figureplaceholder{fig:s8-pizza-slice}{Folding the crust forces $\kappa_1 \neq 0$ sideways, so $K = \kappa_1\kappa_2 = 0$ forces $\kappa_2 = 0$ lengthwise.}{Side-by-side schematic TikZ drawing: on the left, a pizza slice held flat at the crust ($\kappa_1 = 0$) droops downward along its length ($\kappa_2 \neq 0$); on the right, hands curve the crust into a U-shape ($\kappa_1 > 0$), forcing a straight horizontal ruling ($\kappa_2 = 0$, dashed arrow) out to the rigid tip.}
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s8-saddle-intrinsic}
+For the saddle $\vx(x,y) = (x, y, xy)$ on $\R^2$, show that $E = 1 + y^2$, $F = xy$, and $G = 1 + x^2$; since $F$ does not vanish identically on any open set (even around $(0,0)$, where $F(0,0) = 0$), \cref{cor:orthogonal} does not apply.
+Compute all six Christoffel symbols $\Gamma^k_{ij}$ directly from $E$, $F$, and $G$ via \cref{lem:christoffel}, and substitute them into the Gauss equation (\cref{eq:gauss-equation}) to recover $K = -1/(1 + x^2 + y^2)^2$ from \cref{sec:gauss-map}.
+\end{exercise}
+
+\begin{exercise}\label{ex:s8-surface-of-revolution}
+For a smooth surface of revolution $\vx(u,v) = (\rho(v)\cos u, \rho(v)\sin u, z(v))$ with $\rho(v) > 0$ and $G(v) = \rho'(v)^2 + z'(v)^2 > 0$ on an open interval, use \cref{cor:orthogonal} to prove that
+\[
+  K = -\frac{1}{\rho\sqrt{G}}\frac{d}{dv}\!\left(\frac{\rho'}{\sqrt{G}}\right)
+    = \frac{z'(\rho' z'' - \rho'' z')}{\rho\bigl(\rho'^2 + z'^2\bigr)^2}.
+\]
+Deduce that $K = -\rho''(v)/\rho(v)$ when the profile curve has unit speed ($\rho'^2 + z'^2 = 1$), and verify $K = 1/r^2$ for $\rho(v) = r\cos(v/r)$, $z(v) = r\sin(v/r)$ with $r > 0$ and $v \in (-\pi r/2, \pi r/2)$.
+\end{exercise}
+
+\begin{exercise}\label{ex:s8-poincare-half-plane}
+\emph{(Optional challenge.)}
+On the upper half-plane $U = \set{(x,y) \in \R^2 : y > 0}$, consider the abstract \emph{Poincar\'e metric} $\I = (dx^2 + dy^2)/y^2$, i.e., $E = G = 1/y^2$ and $F = 0$, without assuming any surface patch in $\R^3$.
+Defining the Gaussian curvature $K$ of an abstract orthogonal metric by the intrinsic formula of \cref{cor:orthogonal} (with $(u,v) = (x,y)$), show that $K = -1$ everywhere on $U$.
+\end{exercise}

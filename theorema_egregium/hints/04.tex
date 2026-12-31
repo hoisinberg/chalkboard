@@ -1,2 +1,29 @@
 % Owner: writer c. Hints and answers for the exercises in §4.
 \subsection{The Shape Operator and Principal Curvatures}
+
+\paragraph{\Cref{ex:s4-sphere-cylinder}.}
+(a) On the sphere, $E = r^2\cos^2 v$, $F = 0$, $G = r^2$, and $\vn = \vx/r$; dotting $\vx_{uu} = -r\cos v(\cos u, \sin u, 0)$, $\vx_{uv} = r\sin v(\sin u, -\cos u, 0)$, and $\vx_{vv} = -\vx$ with $\vn$ gives $L = -r\cos^2 v$, $M = 0$, $N = -r$.
+Hence the Weingarten matrix is $\diag(-1/r, -1/r)$, with $\kappa_1 = \kappa_2 = H = -1/r$ and $K = 1/r^2$.
+(b) On the cylinder, $E = r^2$, $F = 0$, $G = 1$, $\vn = (\cos u, \sin u, 0)$, and $\vx_{uu} = -r\vn$, $\vx_{uv} = \vx_{vv} = \mathbf{0}$, so $L = -r$, $M = N = 0$, the Weingarten matrix is $\diag(-1/r, 0)$, $\kappa_1 = -1/r$, $\kappa_2 = 0$, $H = -1/(2r)$, and $K = 0$.
+
+\paragraph{\Cref{ex:s4-revolution}.}
+From $\vx_u = (-\rho\sin u, \rho\cos u, 0)$ and $\vx_v = (\rho'\cos u, \rho'\sin u, z')$, we obtain $E = \rho^2$, $F = 0$, $G = \sigma^2$, and $\vn = \sigma^{-1}(z'\cos u, z'\sin u, -\rho')$.
+Then $L = -\rho z'/\sigma$, $M = 0$, and $N = (\rho'' z' - \rho' z'')/\sigma$, so $F = M = 0$ makes parallels and meridians principal with $\kappa_1 = -z'/(\rho\sigma)$, $\kappa_2 = (\rho'' z' - \rho' z'')/\sigma^3$, $H = \tfrac{1}{2}(\kappa_1 + \kappa_2)$, and $K = -z'(\rho'' z' - \rho' z'')/(\rho\sigma^4)$.
+When $\sigma \equiv 1$, differentiating ${\rho'}^2 + {z'}^2 = 1$ gives $\rho'\rho'' + z'z'' = 0$, so $z'(\rho'' z' - \rho' z'') = \rho''$, simplifying to $\kappa_1 = -z'/\rho$, $\kappa_2 = \rho'' z' - \rho' z''$, and $K = -\rho''/\rho$.
+
+\paragraph{\Cref{ex:s4-euler}.}
+(a) Since $F = M = 0$, the Weingarten matrix $\diag(L/E, N/G)$ makes $e_1 = \vx_u/\sqrt{E}$ and $e_2 = \vx_v/\sqrt{G}$ orthonormal principal directions; writing $w = (\cos\theta/\sqrt{E})\vx_u + (\sin\theta/\sqrt{G})\vx_v$ gives $\II(w, w) = L(\cos^2\theta/E) + N(\sin^2\theta/G) = \kappa_1\cos^2\theta + \kappa_2\sin^2\theta$.
+(b) Orthogonal unit vectors correspond to $\theta$ and $\theta \pm \pi/2$, swapping $\cos^2\theta$ and $\sin^2\theta$, so $\kappa_n(w_1) + \kappa_n(w_2) = \kappa_1 + \kappa_2 = 2H$; integrating over $[0, 2\pi]$ with $\int_0^{2\pi}\cos^2\theta\,d\theta = \int_0^{2\pi}\sin^2\theta\,d\theta = \pi$ gives $H$.
+
+\paragraph{\Cref{ex:s4-meusnier}.}
+(a) Differentiate $\tilde\gamma'(t)\cdot\vn(u(t), v(t)) = 0$ at $t_0$ to get $\tilde\gamma''(t_0)\cdot\vn(p) = \tilde w \cdot S_p(\tilde w) = \II_p(\tilde w, \tilde w)$, then use $\tilde\gamma''(t_0) = \abs{\tilde w}^2\gamma''(s_0) + s''(t_0)w$ (with $w = \tilde w/\abs{\tilde w} \perp \vn(p)$) to cancel $\abs{\tilde w}^2$ and (for $\kappa > 0$) obtain $\kappa\cos\varphi = \kappa_n(w)$.
+(b) The acceleration of the section in $\Pi_\alpha$ lies along $\Pi_\alpha \cap w^\perp$, at angle $\alpha$ to $\Pi_w \cap w^\perp = \R\vn(p)$, so $\abs{\cos\varphi} = \cos\alpha$ and $\kappa_\alpha\cos\alpha = \abs{\kappa_n(w)}$, i.e., $R_\alpha = R_0\cos\alpha$.
+On the sphere at latitude $v$, the eastward tangent $w = (-\sin u, \cos u, 0)$ has $R_0 = r$ and the horizontal plane $z = r\sin v$ meets $w^\perp$ at angle $\alpha = \abs{v}$ to $-\vn$, matching the latitude-circle radius $r\cos v$.
+
+\paragraph{\Cref{ex:s4-mean-curvature-isometry}.}
+Here $\partial_u\vx_t = (r\cos(tu), r\sin(tu), 0)$ and $\partial_v\vx_t = (0, 0, 1)$ give $E = r^2$, $F = 0$, $G = 1$ for all $t$, matching $\vx_0$.
+With $\vn_t = (\sin(tu), -\cos(tu), 0)$, we find $\partial_{uu}\vx_t = -rt\,\vn_t$ and $\partial_{uv}\vx_t = \partial_{vv}\vx_t = \mathbf{0}$, so $\kappa_1(t) = -t/r$, $\kappa_2(t) = 0$, $H(t) = -t/(2r)$, and $K(t) = 0$.
+
+\paragraph{\Cref{ex:s4-torus-gauss-map}.}
+From $\vn_u = (-\cos v\sin u, \cos v\cos u, 0)$ and $\vn_v = (-\sin v\cos u, -\sin v\sin u, \cos v)$, we get $\vn_u \times \vn_v = (\cos v)\vn$, while $\vx_u \times \vx_v = r(R + r\cos v)\vn$, giving $K = \cos v/\bigl(r(R + r\cos v)\bigr)$.
+For $\pi/2 < v < 3\pi/2$, $\cos v < 0$, so $\vn_u \times \vn_v$ opposes $\vx_u \times \vx_v$: because the two principal sections bend to opposite sides of $T_p$, $\vn$ tilts in opposite senses along the two coordinate directions, reversing orientation on $S^2$.

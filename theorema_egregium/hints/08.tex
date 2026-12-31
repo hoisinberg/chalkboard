@@ -1,2 +1,15 @@
 % Owner: writer e. Hints and answers for the exercises in §8.
 \subsection{Examples Revisited Intrinsically}
+
+\paragraph{\Cref{ex:s8-saddle-intrinsic}.}
+From $\vx_x = (1,0,y)$ and $\vx_y = (0,1,x)$ we find $E = 1 + y^2$, $F = xy$, $G = 1 + x^2$, and $EG - F^2 = 1 + x^2 + y^2$.
+Since $E_x = G_y = 2F_x - E_y = 2F_y - G_x = 0$, \cref{lem:christoffel} gives $\Gamma^1_{11} = \Gamma^2_{11} = \Gamma^1_{22} = \Gamma^2_{22} = 0$, $\Gamma^1_{12} = y/(1 + x^2 + y^2)$, and $\Gamma^2_{12} = x/(1 + x^2 + y^2)$.
+Then \cref{eq:gauss-equation} reduces to $-(1 + y^2)K = (\Gamma^2_{12})_x + (\Gamma^2_{12})^2 = (1 + y^2)/(1 + x^2 + y^2)^2$, so $K = -1/(1 + x^2 + y^2)^2$.
+
+\paragraph{\Cref{ex:s8-surface-of-revolution}.}
+Here $\vx_u = (-\rho\sin u, \rho\cos u, 0)$ and $\vx_v = (\rho'\cos u, \rho'\sin u, z')$, giving $E = \rho^2$, $F = 0$, $G = \rho'^2 + z'^2$, and $\sqrt{EG} = \rho\sqrt{G}$.
+Since $G_u = 0$ and $E_v/\sqrt{EG} = 2\rho'/\sqrt{G}$, \cref{cor:orthogonal} gives $K = -\frac{1}{\rho\sqrt{G}}\frac{d}{dv}(\rho'/\sqrt{G}) = z'(\rho' z'' - \rho'' z')/\bigl(\rho(\rho'^2 + z'^2)^2\bigr)$ using $G' = 2(\rho'\rho'' + z'z'')$.
+When $G = 1$, $K = -\rho''/\rho$; for $\rho(v) = r\cos(v/r)$, $z(v) = r\sin(v/r)$, we have $\rho'^2 + z'^2 = 1$ and $-\rho''/\rho = 1/r^2$.
+
+\paragraph{\Cref{ex:s8-poincare-half-plane}.}
+With $E = G = y^{-2}$ and $\sqrt{EG} = y^{-2}$ on $y > 0$, we have $G_x = 0$ and $E_y/\sqrt{EG} = (-2y^{-3})/y^{-2} = -2y^{-1}$, so $(E_y/\sqrt{EG})_y = 2y^{-2}$ and \cref{cor:orthogonal} gives $K = -\frac{1}{2y^{-2}}(2y^{-2}) = -1$.

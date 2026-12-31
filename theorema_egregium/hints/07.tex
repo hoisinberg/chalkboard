@@ -1,2 +1,19 @@
 % Owner: writer d. Hints and answers for the exercises in §7.
 \subsection{The Theorema Egregium}
+
+\paragraph{\Cref{ex:s7-x112-full}.}
+Equating the $\vx_1$-coefficients in \cref{eq:s7-x112-expanded,eq:s7-x121-expanded} cancels $\Gamma^1_{11}\Gamma^1_{12}$ and leaves $-(L h_2{}^1 - M h_1{}^1) = (\Gamma^1_{12})_u - (\Gamma^1_{11})_v + \Gamma^2_{12}\Gamma^1_{12} - \Gamma^2_{11}\Gamma^1_{22}$; substituting $h_1{}^1 = (GL - FM)/(EG - F^2)$ and $h_2{}^1 = (GM - FN)/(EG - F^2)$ gives $L h_2{}^1 - M h_1{}^1 = -FK$.
+When $F = 0$ this reduces to $0 = 0$, whereas the $\vx_1$-component of $\vx_{221} = \vx_{212}$ (swapping $1 \leftrightarrow 2$ and $u \leftrightarrow v$ in \cref{eq:gauss-equation}) gives $-GK = (\Gamma^1_{12})_v - (\Gamma^1_{22})_u + \Gamma^2_{12}\Gamma^1_{22} + \Gamma^1_{12}\Gamma^1_{12} - \Gamma^1_{22}\Gamma^1_{11} - \Gamma^2_{22}\Gamma^1_{12}$ with $G > 0$.
+
+\paragraph{\Cref{ex:s7-orthogonal-derivation}.}
+(a) From $\vx_u \cdot \vx_v = 0$, $(\mathbf{e}_1)_u \cdot \mathbf{e}_2 = (\vx_{uu} \cdot \vx_v)/\sqrt{EG} = -(\vx_u \cdot \vx_{uv})/\sqrt{EG} = -E_v/(2\sqrt{EG})$ and $(\mathbf{e}_1)_v \cdot \mathbf{e}_2 = (\vx_{uv} \cdot \vx_v)/\sqrt{EG} = G_u/(2\sqrt{EG})$.
+(b) Expand by the product rule and cancel $(\mathbf{e}_1)_{vu} \cdot \mathbf{e}_2 = (\mathbf{e}_1)_{uv} \cdot \mathbf{e}_2$.
+(c) Since $(\mathbf{e}_1)_w \cdot \mathbf{e}_1 = (\mathbf{e}_2)_w \cdot \mathbf{e}_2 = \mathbf{e}_1 \cdot \mathbf{e}_2 = 0$, only the $\vn$-components $(\mathbf{e}_1)_u \cdot \vn = L/\sqrt{E}$, $(\mathbf{e}_1)_v \cdot \vn = M/\sqrt{E}$, $(\mathbf{e}_2)_u \cdot \vn = M/\sqrt{G}$, $(\mathbf{e}_2)_v \cdot \vn = N/\sqrt{G}$ survive, giving $(M^2 - LN)/\sqrt{EG} = -\sqrt{EG}\,K$.
+
+\paragraph{\Cref{ex:s7-geodesic-parallel}.}
+With $E = 1$ and $F = 0$, \cref{cor:orthogonal} gives $K = -\frac{1}{2\sqrt{G}}\bigl(G_u/\sqrt{G}\bigr)_u$; since $G_u/\sqrt{G} = 2(\sqrt{G})_u$, this simplifies to $-(\sqrt{G})_{uu}/\sqrt{G}$.
+For polar coordinates ($G = u^2$), $\sqrt{G} = u$ has $(\sqrt{G})_{uu} = 0$, giving $K = 0$.
+
+\paragraph{\Cref{ex:s7-codazzi}.}
+Comparing the $\vn$-components of $\vx_{112} = \vx_{121}$ yields $L_v + \Gamma^1_{11}M + \Gamma^2_{11}N = M_u + \Gamma^1_{12}L + \Gamma^2_{12}M$, and comparing those of $\vx_{122} = \vx_{221}$ yields $M_v + \Gamma^1_{12}M + \Gamma^2_{12}N = N_u + \Gamma^1_{22}L + \Gamma^2_{22}M$; rearranging gives \cref{eq:s7-codazzi-explicit}, and for $(i, j, p) = (1, 1, 2)$ and $(2, 1, 2)$ (using $\vx_{122} = \vx_{212}$) both are instances of $\partial_p h_{ij} + \Gamma^m_{ij} h_{mp} = \partial_j h_{ip} + \Gamma^m_{ip} h_{mj}$.
+On the sphere ($r > 0$, $L = -r\cos^2 v$, $M = 0$, $N = -r$, $\Gamma^2_{11} = \sin v\cos v$, $\Gamma^1_{12} = -\tan v$), the two equations in \cref{eq:s7-codazzi-explicit} reduce to $2r\cos v\sin v = 2r\cos v\sin v$ and $0 = 0$ (and the un-rearranged index equations reduce to $r\cos v\sin v = r\cos v\sin v$ and $0 = 0$).

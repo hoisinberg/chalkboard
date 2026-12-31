@@ -1,2 +1,158 @@
 % Owner: writer d. Draft according to outline.md §7 and drafting-guide.md.
 \section{The Theorema Egregium}\label{sec:egregium}
+
+In \cref{sec:christoffel} we decomposed each second derivative $\vx_{ij}$ via the Gauss formulas (\cref{eq:gauss-formulas}) into an intrinsic tangential part $\Gamma^k_{ij}\vx_k$ (\cref{lem:christoffel}) and an extrinsic normal part $h_{ij}\vn$.
+At the level of second derivatives those two parts look independent, yet $\vx_{11}, \vx_{12}, \vx_{22}$ come from a single smooth patch $\vx(u, v)$, so their third derivatives must commute.
+Differentiating the Gauss formulas once more and equating mixed third partials will express Gaussian curvature $K$ purely in terms of the Christoffel symbols.
+
+\subsection{Mixed Third Partials and the Gauss Equation}
+
+On any smooth regular patch $\vx\colon U \to \R^3$ in coordinates $(u^1, u^2) = (u, v)$, equality of mixed partial derivatives gives the \emph{compatibility condition}
+\begin{equation}\label{eq:s7-compatibility}
+\vx_{112} = \vx_{121},
+\end{equation}
+since $\partial_v(\vx_{uu}) = \vx_{uuv} = \partial_u(\vx_{uv})$.
+Why does \cref{eq:s7-compatibility} tie the second fundamental form to the metric?
+Differentiating the normal terms $L\vn$ in $\vx_{11}$ and $M\vn$ in $\vx_{12}$ produces $L\vn_2$ and $M\vn_1$, which by the Weingarten equations (\cref{eq:weingarten-equations}) point \emph{back into the tangent plane}---mixing quadratic combinations of $L, M, N$ directly with the intrinsic Christoffel symbols!
+
+\begin{proposition}[The Gauss equation]\label{prop:s7-gauss-equation}
+On any smooth regular surface patch $\vx\colon U \to \R^3$ with coordinates $(u^1, u^2) = (u, v)$, metric coefficient $E = \vx_u \cdot \vx_u$, Christoffel symbols $\Gamma^k_{ij}$, and Gaussian curvature $K$, we have
+\begin{equation}\label{eq:gauss-equation}
+-EK = (\Gamma^2_{12})_u - (\Gamma^2_{11})_v + \Gamma^1_{12}\Gamma^2_{11} + \Gamma^2_{12}\Gamma^2_{12} - \Gamma^2_{11}\Gamma^2_{22} - \Gamma^1_{11}\Gamma^2_{12}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \cref{eq:gauss-formulas} and \cref{tab:dictionary} ($h_{11} = L$, $h_{12} = h_{21} = M$, $h_{22} = N$), we have
+\[
+\vx_{11} = \Gamma^1_{11}\vx_1 + \Gamma^2_{11}\vx_2 + L\vn,
+\qquad
+\vx_{12} = \Gamma^1_{12}\vx_1 + \Gamma^2_{12}\vx_2 + M\vn.
+\]
+Differentiating the first equation with respect to $u^2 = v$ and the second with respect to $u^1 = u$ gives
+\begin{align*}
+\vx_{112} &= (\Gamma^1_{11})_v \vx_1 + \Gamma^1_{11}\vx_{12} + (\Gamma^2_{11})_v \vx_2 + \Gamma^2_{11}\vx_{22} + L_v \vn + L\vn_2, \\
+\vx_{121} &= (\Gamma^1_{12})_u \vx_1 + \Gamma^1_{12}\vx_{11} + (\Gamma^2_{12})_u \vx_2 + \Gamma^2_{12}\vx_{21} + M_u \vn + M\vn_1.
+\end{align*}
+Substitute \cref{eq:gauss-formulas} for $\vx_{11}$, $\vx_{12} = \vx_{21}$, and $\vx_{22} = \Gamma^1_{22}\vx_1 + \Gamma^2_{22}\vx_2 + N\vn$, together with \cref{eq:weingarten-equations} ($\vn_i = -h_i{}^1\vx_1 - h_i{}^2\vx_2$), and collect coefficients in the basis $(\vx_1, \vx_2, \vn)$:
+\begin{align}
+\vx_{112} &= \bigl[(\Gamma^1_{11})_v + \Gamma^1_{11}\Gamma^1_{12} + \Gamma^2_{11}\Gamma^1_{22} - L h_2{}^1\bigr]\vx_1 \nonumber \\
+&\quad + \bigl[(\Gamma^2_{11})_v + \Gamma^1_{11}\Gamma^2_{12} + \Gamma^2_{11}\Gamma^2_{22} - L h_2{}^2\bigr]\vx_2 + \bigl[L_v + \Gamma^1_{11}M + \Gamma^2_{11}N\bigr]\vn, \label{eq:s7-x112-expanded} \\[3pt]
+\vx_{121} &= \bigl[(\Gamma^1_{12})_u + \Gamma^1_{12}\Gamma^1_{11} + \Gamma^2_{12}\Gamma^1_{12} - M h_1{}^1\bigr]\vx_1 \nonumber \\
+&\quad + \bigl[(\Gamma^2_{12})_u + \Gamma^1_{12}\Gamma^2_{11} + \Gamma^2_{12}\Gamma^2_{12} - M h_1{}^2\bigr]\vx_2 + \bigl[M_u + \Gamma^1_{12}L + \Gamma^2_{12}M\bigr]\vn. \label{eq:s7-x121-expanded}
+\end{align}
+Since $(\vx_1, \vx_2, \vn)$ is a basis of $\R^3$ (\cref{lem:s6-moving-frame}), $\vx_{112} = \vx_{121}$ holds if and only if all three components in \cref{eq:s7-x112-expanded,eq:s7-x121-expanded} match.
+Equating the $\vx_2$-components and isolating the $h$-terms on the left yields
+\begin{equation}\label{eq:s7-lh-mh}
+-(L h_2{}^2 - M h_1{}^2) = (\Gamma^2_{12})_u - (\Gamma^2_{11})_v + \Gamma^1_{12}\Gamma^2_{11} + \Gamma^2_{12}\Gamma^2_{12} - \Gamma^2_{11}\Gamma^2_{22} - \Gamma^1_{11}\Gamma^2_{12}.
+\end{equation}
+From $h_i{}^k = g^{kl} h_{li}$ and $(g^{kl}) = \frac{1}{EG - F^2}\begin{psmallmatrix} G & -F \\ -F & E \end{psmallmatrix}$ (\cref{tab:dictionary}), we have $h_1{}^2 = (-FL + EM)/(EG - F^2)$ and $h_2{}^2 = (-FM + EN)/(EG - F^2)$.
+Hence the $-FLM$ and $+FLM$ terms cancel in
+\[
+L h_2{}^2 - M h_1{}^2 = \frac{L(-FM + EN) - M(-FL + EM)}{EG - F^2} = E\,\frac{LN - M^2}{EG - F^2} = EK,
+\]
+using $K = (LN - M^2)/(EG - F^2)$ (\cref{eq:K-LMN}, \cref{eq:K-det-h}).
+Substituting $L h_2{}^2 - M h_1{}^2 = EK$ into \cref{eq:s7-lh-mh} gives \cref{eq:gauss-equation}.
+\end{proof}
+
+As a quick check on the unit sphere ($E = \cos^2 v$, $F = 0$, $G = 1$, $\abs{v} < \pi/2$), the only nonzero Christoffel symbols are $\Gamma^2_{11} = \sin v\cos v$ and $\Gamma^1_{12} = \Gamma^1_{21} = -\tan v$ (\cref{ex:s6-sphere-revolution}).
+The right-hand side of \cref{eq:gauss-equation} becomes $-(\sin v\cos v)_v + (-\tan v)(\sin v\cos v) = -(\cos^2 v - \sin^2 v) - \sin^2 v = -\cos^2 v$, so $-(\cos^2 v)K = -\cos^2 v$ and $K = 1$.
+(Equating the $\vx_1$-components instead gives a formula for $FK$---\cref{ex:s7-x112-full}---which collapses to $0 = 0$ whenever $F = 0$, whereas $E = \abs{\vx_u}^2 > 0$ never vanishes on a regular patch.)
+
+\subsection{Proof of the Theorema Egregium}
+
+\begin{theorem}[Gauss's Theorema Egregium]\label{thm:egregium}
+For any smooth regular surface patch $\vx\colon U \to \R^3$, the Gaussian curvature $K$ is an intrinsic quantity (\cref{def:intrinsic}): it depends only on $E, F, G$ and their partial derivatives up to second order.
+Consequently, if two smooth regular patches $\vx, \tilde{\vx}\colon U \to \R^3$ are isometric (\cref{def:isometry}), then $K(u, v) = \tilde{K}(u, v)$ for all $(u, v) \in U$; hence locally isometric surfaces have equal Gaussian curvature at corresponding points.
+\end{theorem}
+
+\begin{proof}
+Regularity of $\vx$ implies $\vx_u \times \vx_v \neq \mathbf{0}$, so $\vx_u \neq \mathbf{0}$ and $E = \abs{\vx_u}^2 > 0$ everywhere on $U$.
+Dividing the Gauss equation (\cref{eq:gauss-equation}) by $-E$ expresses $K$ in terms of $E$, the Christoffel symbols $\Gamma^k_{ij}$, and the derivatives $(\Gamma^2_{12})_u$ and $(\Gamma^2_{11})_v$.
+By \cref{lem:christoffel} (and explicitly \cref{eq:s6-christoffel-efg}), each $\Gamma^k_{ij}$ is a smooth rational function of $E, F, G$ and their first partial derivatives with denominator $2(EG - F^2) > 0$; differentiating $\Gamma^2_{12}$ and $\Gamma^2_{11}$ once more expresses $K$ solely in terms of $E, F, G$ and their first and second partial derivatives, so $K$ is intrinsic (\cref{def:intrinsic}).
+
+If $\vx, \tilde{\vx}\colon U \to \R^3$ are isometric, then $E = \tilde{E}$, $F = \tilde{F}$, and $G = \tilde{G}$ on $U$ by \cref{prop:isometry-efg}.
+All partial derivatives of their metric coefficients therefore match, so $\Gamma^k_{ij} = \tilde{\Gamma}^k_{ij}$ by \cref{lem:christoffel}, and \cref{eq:gauss-equation} yields $K = \tilde{K}$ throughout $U$.
+Since $K(p)$ depends only on the surface near $p$ and not on the choice of regular patch or orientation (\cref{def:gaussian-curvature}, \cref{rem:orientation}), choosing isometric patches around corresponding points shows that locally isometric surfaces have equal Gaussian curvature at corresponding points.
+\end{proof}
+
+Consider how remarkable \cref{thm:egregium} is.
+Both definitions of $K$---the signed spherical area ratio of the Gauss map (\cref{def:gaussian-curvature}) and the product $\kappa_1\kappa_2$ of principal curvatures (\cref{def:principal-curvatures})---appear to require stepping into $\R^3$, just like the curvature of a curve, which a one-dimensional inhabitant can never detect (\cref{rem:curves-extrinsic}).
+Yet on a surface, a two-dimensional inhabitant with only a measuring tape can determine $K = \kappa_1\kappa_2$ from $E, F, G$ alone!
+Rolling a flat sheet of paper into a cylinder without stretching is a local isometry, so it \emph{must} preserve $K = 0$.
+
+Why is mean curvature $H = \frac{1}{2}(\kappa_1 + \kappa_2)$ (\cref{def:mean-curvature}) not similarly intrinsic?
+In the proof of \cref{prop:s7-gauss-equation}, differentiating $L\vn$ and $M\vn$ produced $-L h_2{}^k\vx_k$ and $-M h_1{}^k\vx_k$, so $h_{ij}$ entered the tangential equations quadratically through $L h_2{}^2 - M h_1{}^2 = E\,\det h / \det g$.
+Every tangential compatibility relation sees only $\det h = LN - M^2$ (giving $\det S = \det h / \det g$), never the shape-operator trace $\Tr S = 2H = (GL - 2FM + EN)/(EG - F^2)$.
+Thus bending a plane ($H = 0, K = 0$) into a cylinder of radius $r$ ($H = \pm 1/(2r), K = 0$) changes $\kappa_1 + \kappa_2$ freely while locking $\kappa_1\kappa_2 = 0$.
+
+\begin{remark}[Codazzi--Mainardi equations and Bonnet's theorem]\label{rem:codazzi}
+Equating the $\vn$-components in \cref{eq:s7-x112-expanded,eq:s7-x121-expanded}, and doing the same for $\vx_{122} = \vx_{221}$, yields the two \emph{Codazzi--Mainardi equations} (\cref{ex:s7-codazzi}):
+\begin{equation}\label{eq:s7-codazzi-explicit}
+\begin{aligned}
+L_v - M_u &= L\Gamma^1_{12} + M(\Gamma^2_{12} - \Gamma^1_{11}) - N\Gamma^2_{11}, \\
+M_v - N_u &= L\Gamma^1_{22} + M(\Gamma^2_{22} - \Gamma^1_{12}) - N\Gamma^2_{12}.
+\end{aligned}
+\end{equation}
+Together with the Gauss equation (\cref{eq:gauss-equation}), these exhaust the third-derivative compatibility conditions of $\vx$.
+By \emph{Bonnet's theorem} (see do~Carmo~\parencite{docarmo2016} or \textcite{struik1961}), any smooth functions $E, F, G$ ($E > 0$, $EG - F^2 > 0$) and $L, M, N$ on a simply connected open set $U \subset \R^2$ satisfying \cref{eq:gauss-equation,eq:s7-codazzi-explicit}---with $\Gamma^k_{ij}$ defined from $E, F, G$ by \cref{eq:s6-christoffel-efg} and $K = (LN - M^2)/(EG - F^2)$---arise as the first and second fundamental forms of a regular surface patch $\vx\colon U \to \R^3$, unique up to a proper (orientation-preserving) rigid motion of $\R^3$.
+\end{remark}
+
+\subsection{Orthogonal Coordinates and Historical Note}
+
+When the coordinate grid is orthogonal ($F = 0$), the simplified Christoffel symbols (\cref{eq:christoffel-orthogonal}) compress \cref{eq:gauss-equation} into a symmetric formula ideal for hand calculation.
+
+\begin{corollary}[Orthogonal coordinates]\label{cor:orthogonal}
+On any smooth regular surface patch $\vx\colon U \to \R^3$ with $F = 0$ everywhere (so $E > 0$ and $G > 0$),
+\begin{equation}\label{eq:s7-orthogonal-formula}
+K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Substituting \cref{eq:christoffel-orthogonal} into \cref{eq:gauss-equation} and grouping $v$-derivative and $u$-derivative terms gives
+\begin{equation}\label{eq:s7-orth-grouped}
+-EK = \left[\left(\frac{E_v}{2G}\right)_v + \left(\frac{G_v}{2G} - \frac{E_v}{2E}\right)\frac{E_v}{2G}\right]
++ \left[\left(\frac{G_u}{2G}\right)_u + \left(\frac{G_u}{2G} - \frac{E_u}{2E}\right)\frac{G_u}{2G}\right].
+\end{equation}
+For $w \in \set{u, v}$, the positive ratio $\phi = \sqrt{G/E} = G^{1/2}E^{-1/2}$ satisfies $\phi_w = \phi\bigl(\frac{G_w}{2G} - \frac{E_w}{2E}\bigr)$, so $\phi$ is an integrating factor for both brackets in \cref{eq:s7-orth-grouped}.
+Multiplying \cref{eq:s7-orth-grouped} by $\phi = \sqrt{G/E}$ turns the left-hand side into $-\sqrt{EG}\,K$ and collapses the right-hand side via the product rule $(\phi A)_w = \phi A_w + \phi_w A$ into $\bigl(\frac{E_v}{2\sqrt{EG}}\bigr)_v + \bigl(\frac{G_u}{2\sqrt{EG}}\bigr)_u$; dividing by $-\sqrt{EG}$ yields \cref{eq:s7-orthogonal-formula}.
+\end{proof}
+
+\begin{remark}[Historical note]\label{rem:s7-history}
+In Article~12 of the \emph{Disquisitiones generales circa superficies curvas}~\parencite{gauss1828}, Gauss stated \cref{thm:egregium} as:
+\emph{``Si superficies curva in quamcumque aliam superficiem explicatur, mensura curvaturae in singulis punctis invariata manet.''}
+In the translation of Morehead and Hiltebeitel~\parencite{gauss1902translation} (see also~\textcite{spivak1999v2}), this reads:
+``If a curved surface is developed upon any other surface whatever, the measure of curvature in each point remains unchanged.''
+Here ``developed upon'' (\emph{explicatur}) means mapped by a local isometry, and Gauss called this invariance \emph{theorema egregium}---the remarkable theorem.
+\end{remark}
+
+In \cref{sec:examples-intrinsic}, we put \cref{cor:orthogonal} and \cref{thm:egregium} to work on the sphere, torus, cylinder, cone, catenoid, helicoid, and a folded slice of pizza.
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s7-x112-full}
+Verify \cref{eq:s7-x112-expanded,eq:s7-x121-expanded} in full and equate their $\vx_1$-components to prove
+\[
+FK = (\Gamma^1_{12})_u - (\Gamma^1_{11})_v + \Gamma^2_{12}\Gamma^1_{12} - \Gamma^2_{11}\Gamma^1_{22}.
+\]
+Why does this fail to determine $K$ when $F = 0$?
+Derive the companion formula for $-GK$ from the $\vx_1$-components of $\vx_{221} = \vx_{212}$.
+\end{exercise}
+
+\begin{exercise}\label{ex:s7-orthogonal-derivation}
+Derive \cref{cor:orthogonal} directly without Christoffel symbols using the unit tangents $\mathbf{e}_1 = \vx_u/\sqrt{E}$ and $\mathbf{e}_2 = \vx_v/\sqrt{G}$ when $F = 0$:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Differentiate $\vx_u \cdot \vx_v = 0$, $\vx_u \cdot \vx_u = E$, and $\vx_v \cdot \vx_v = G$ to show $(\mathbf{e}_1)_u \cdot \mathbf{e}_2 = -E_v/(2\sqrt{EG})$ and $(\mathbf{e}_1)_v \cdot \mathbf{e}_2 = G_u/(2\sqrt{EG})$.
+\item Use $(\mathbf{e}_1)_{vu} = (\mathbf{e}_1)_{uv}$ to show $\bigl((\mathbf{e}_1)_v \cdot \mathbf{e}_2\bigr)_u - \bigl((\mathbf{e}_1)_u \cdot \mathbf{e}_2\bigr)_v = (\mathbf{e}_1)_v \cdot (\mathbf{e}_2)_u - (\mathbf{e}_1)_u \cdot (\mathbf{e}_2)_v$.
+\item Expand $(\mathbf{e}_i)_w$ in $(\mathbf{e}_1, \mathbf{e}_2, \vn)$ to evaluate the right-hand side of (b) as $-(LN - M^2)/\sqrt{EG} = -\sqrt{EG}\,K$, and deduce \cref{eq:s7-orthogonal-formula}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:s7-geodesic-parallel}
+When $E = 1$ and $F = 0$, deduce from \cref{cor:orthogonal} that $K = -(\sqrt{G})_{uu}/\sqrt{G}$, and test this formula on polar coordinates $\vx(u, v) = (u\cos v, u\sin v, 0)$ ($u > 0$).
+\end{exercise}
+
+\begin{exercise}\label{ex:s7-codazzi}
+Derive the Codazzi--Mainardi equations (\cref{eq:s7-codazzi-explicit}) from the $\vn$-components of $\vx_{112} = \vx_{121}$ and $\vx_{122} = \vx_{221}$, rewrite them in index notation as $\partial_p h_{ij} + \Gamma^m_{ij} h_{mp} = \partial_j h_{ip} + \Gamma^m_{ip} h_{mj}$, and check both on the sphere of radius $r > 0$ ($\abs{v} < \pi/2$).
+\end{exercise}

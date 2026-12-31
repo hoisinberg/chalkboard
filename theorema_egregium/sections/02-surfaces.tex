@@ -1,2 +1,179 @@
 % Owner: writer b. Draft according to outline.md §2 and drafting-guide.md.
 \section{Surfaces and Intrinsic Geometry}\label{sec:surfaces}
+
+In \cref{sec:curves} we saw that a one-dimensional inhabitant confined to a curve can measure only arc length, and because every regular curve admits an arc-length parametrization, every curve looks locally like a straight line from the inside (\cref{rem:curves-extrinsic}).
+A two-dimensional inhabitant living on a surface has far richer data: they can walk out from a point in any direction, compare lengths of paths, measure angles where curves cross, and survey areas of regions.
+In this section we describe surfaces locally using vector calculus and make precise what this inhabitant can measure, giving \emph{intrinsic} geometry an exact definition.
+
+\subsection{Regular Patches, Tangent Planes, and Orientation}
+
+Just as an atlas charts the Earth with flat maps, we study a surface in $\R^3$ locally by parametrizing a piece of it over an open domain $U \subset \R^2$ via a smooth ($C^\infty$) map $\vx(u,v) = \bigl(x(u,v), y(u,v), z(u,v)\bigr)$.
+Fixing $v = v_0$ traces a $u$-coordinate curve with velocity $\vx_u = \pdv{\vx}{u}$; fixing $u = u_0$ traces a $v$-coordinate curve with velocity $\vx_v = \pdv{\vx}{v}$.
+To prevent creases, pinches, or collapsed dimensions, we require these two velocities to be linearly independent everywhere.
+
+\begin{definition}[Regular surface patch]\label{def:regular-patch}
+Let $U \subset \R^2$ be an open set.
+A smooth map $\vx \colon U \to \R^3$ is a \emph{regular surface patch} (or \emph{regular patch}) if $\vx_u(u,v) \times \vx_v(u,v) \neq \mathbf{0}$ for all $(u,v) \in U$.
+\end{definition}
+
+Because all our results are local, no global injectivity hypothesis is needed: since the components of $\vx_u \times \vx_v \neq \mathbf{0}$ are (up to sign) the $2 \times 2$ Jacobian determinants of $\vx$, projecting $\vx$ onto one of the coordinate planes in $\R^2$ is locally invertible by the inverse function theorem, making $\vx$ itself one-to-one on a small neighborhood of each point in $U$.
+
+\begin{example}[Standard surface patches]
+We will test our theory repeatedly on the following regular patches:
+\begin{enumerate}[label={(\alph*)}]
+  \item \emph{Graphs.}
+    For any smooth $f \colon U \to \R$, the graph $z = f(x,y)$ is parametrized by $\vx(x,y) = \bigl(x, y, f(x,y)\bigr)$, with $\vx_x \times \vx_y = (-f_x, -f_y, 1) \neq \mathbf{0}$.
+    Taking $f = 0$ gives the $xy$-plane; taking $f(x,y) = xy$ gives the \emph{saddle}.
+  \item \emph{Sphere and cylinder.}
+    With longitude $u$ and latitude $v$ on $(-\pi, \pi) \times (-\pi/2, \pi/2)$, the sphere of radius $r > 0$ is
+    \[
+      \vx(u,v) = r(\cos v\cos u,\ \cos v\sin u,\ \sin v),
+    \]
+    for which $\vx_u \times \vx_v = r\cos v\,\vx(u,v)$ has length $r^2\cos v > 0$.
+    The circular cylinder of radius $r > 0$ is $\vx(u,v) = (r\cos u, r\sin u, v)$ on $(0, 2\pi) \times \R$, with $\vx_u \times \vx_v = (r\cos u, r\sin u, 0)$.
+  \item \emph{Surfaces of revolution and the helicoid.}
+    Revolving a regular profile curve $v \mapsto \bigl(\rho(v), z(v)\bigr)$ with $\rho(v) > 0$ around the $z$-axis gives $\vx(u,v) = \bigl(\rho(v)\cos u, \rho(v)\sin u, z(v)\bigr)$, whose cross product $\vx_u \times \vx_v = \rho(v)\bigl(z'(v)\cos u, z'(v)\sin u, -\rho'(v)\bigr)$ is nonzero since $\rho'^2 + z'^2 > 0$.
+    Special cases include the \emph{torus} $\vx(u,v) = \bigl((R + r\cos v)\cos u, (R + r\cos v)\sin u, r\sin v\bigr)$ with $R > r > 0$, the \emph{cone} $\vx(u,v) = (v\cos u, v\sin u, v)$ for $v > 0$, and the \emph{catenoid} $\vx(u,v) = (\cosh v\cos u, \cosh v\sin u, v)$.
+    By contrast, sweeping a rotating horizontal line up the $z$-axis produces the \emph{helicoid} $\vx(u,v) = (\sinh v\cos u, \sinh v\sin u, u)$ on $\R^2$ (parametrizing each horizontal ruling by $\sinh v$), for which $\abs{\vx_u \times \vx_v} = \cosh^2 v \ge 1$.
+\end{enumerate}
+\end{example}
+
+By the chain rule, any smooth curve $\gamma(t) = \vx\bigl(u(t), v(t)\bigr)$ on a patch $\vx \colon U \to \R^3$ has velocity $\gamma'(t) = u'(t)\vx_u + v'(t)\vx_v$, and conversely every vector $a\vx_u + b\vx_v$ at $p = \vx(u_0, v_0)$ is the velocity at $t = 0$ of $\vx(u_0 + at, v_0 + bt)$.
+Thus the velocities of surface curves through $p$ form a two-dimensional subspace of $\R^3$, the \emph{tangent plane} $T_p = \Span\set{\vx_u(u_0, v_0), \vx_v(u_0, v_0)}$.
+Orthogonal to $T_p$ is the \emph{unit normal}
+\[
+  \vn(u,v) = \frac{\vx_u \times \vx_v}{\abs{\vx_u \times \vx_v}},
+\]
+written in bold lowercase so it will not clash with the second fundamental form coefficient $N$ in \cref{sec:shape-operator} (\cref{fig:s2-patch-tangent}).
+On our longitude-latitude sphere patch, $\vx_u \times \vx_v = r\cos v\,\vx$ with $\cos v > 0$, so $\vn = \vx/r$ points outward.
+
+\figureplaceholder{fig:s2-patch-tangent}{A regular surface patch $\vx \colon U \to \R^3$, showing the coordinate curves, the tangent basis $(\vx_u, \vx_v)$ spanning $T_p$, and the unit normal $\vn$.}{Left: open domain $U \subset \R^2$ with orthogonal constant-$v$ ($u$-coordinate, blue) and constant-$u$ ($v$-coordinate, orange) lines through $(u_0, v_0)$. Right: curved surface $\vx(U) \subset \R^3$ with mapped coordinate curves through $p$, translucent tangent plane $T_p$, vectors $\vx_u$ (blue), $\vx_v$ (orange), and $\vn$ (green). Tool: tikz-3dplot.}
+
+If we reparametrize the patch by a smooth bijection $(\tilde{u}, \tilde{v}) \mapsto (u,v)$ between open sets in $\R^2$ with a smooth inverse---called a \emph{diffeomorphism}---whose Jacobian matrix is $J = \begin{pmatrix} u_{\tilde{u}} & u_{\tilde{v}} \\ v_{\tilde{u}} & v_{\tilde{v}} \end{pmatrix}$, the chain rule gives $\tilde{\vx}_{\tilde{u}} = u_{\tilde{u}}\vx_u + v_{\tilde{u}}\vx_v$ and $\tilde{\vx}_{\tilde{v}} = u_{\tilde{v}}\vx_u + v_{\tilde{v}}\vx_v$.
+Invertibility of $J$ ensures that $T_p$ is unchanged, while $\tilde{\vx}_{\tilde{u}} \times \tilde{\vx}_{\tilde{v}} = (\det J)(\vx_u \times \vx_v)$ implies $\tilde{\vn} = \frac{\det J}{\abs{\det J}}\,\vn$: reparametrization preserves $\vn$ when $\det J > 0$ (\emph{orientation-preserving}) and flips $\vn$ to $-\vn$ when $\det J < 0$ (\emph{orientation-reversing}).
+
+\subsection{The First Fundamental Form}
+
+Every measurement inside a tangent plane $T_p$ comes from restricting the Euclidean dot product of $\R^3$ to $T_p$.
+For $w_1 = a_1\vx_u + b_1\vx_v$ and $w_2 = a_2\vx_u + b_2\vx_v$, expanding $w_1 \cdot w_2$ shows that three scalar functions control the entire inner product on $T_p$.
+
+\begin{definition}[First fundamental form]\label{def:first-fundamental-form}
+The \emph{first fundamental form} (or \emph{metric}) of a regular patch $\vx \colon U \to \R^3$ at $p = \vx(u,v)$ is the symmetric bilinear form $\I_p(w_1, w_2) = w_1 \cdot w_2$ on $T_p$, with coefficients
+\[
+  E = \vx_u \cdot \vx_u, \qquad
+  F = \vx_u \cdot \vx_v, \qquad
+  G = \vx_v \cdot \vx_v.
+\]
+Writing $du(w) = a$ and $dv(w) = b$ for $w = a\vx_u + b\vx_v$, the quadratic form $\I(w,w) = \abs{w}^2 = E a^2 + 2F ab + G b^2$ is written classically as $\I = E\,du^2 + 2F\,du\,dv + G\,dv^2$.
+\end{definition}
+
+Lengths, angles, and areas on the patch are all determined by $E$, $F$, and $G$:
+\begin{enumerate}
+  \item \emph{Curve length.}
+    A smooth curve $\gamma(t) = \vx\bigl(u(t), v(t)\bigr)$, $t \in [a,b]$, has $\abs{\gamma'(t)}^2 = \I\bigl(\gamma'(t), \gamma'(t)\bigr)$, so
+    \begin{equation}\label{eq:s2-arc-length}
+      \ell(\gamma) = \int_a^b \abs{\gamma'(t)}\,dt = \int_a^b \sqrt{E u'^2 + 2F u'v' + G v'^2}\,dt.
+    \end{equation}
+  \item \emph{Angles.}
+    Two curves meeting at $p$ with nonzero tangents $w_1, w_2 \in T_p$ make angle $\theta \in [0, \pi]$ given by
+    \begin{equation}\label{eq:s2-angle}
+      \cos\theta = \frac{\I(w_1, w_2)}{\sqrt{\I(w_1, w_1)}\sqrt{\I(w_2, w_2)}}.
+    \end{equation}
+    In particular, the coordinate curves meet at angle $\theta$ with $\cos\theta = F/\sqrt{EG}$, so the coordinate grid is \emph{orthogonal} precisely when $F = 0$.
+  \item \emph{Area.}
+    By \emph{Lagrange's identity} $\abs{\mathbf{a} \times \mathbf{b}}^2 = (\mathbf{a}\cdot\mathbf{a})(\mathbf{b}\cdot\mathbf{b}) - {(\mathbf{a}\cdot\mathbf{b})}^2$ (\cref{ex:s2-lagrange}), the parallelogram area element $\abs{\vx_u \times \vx_v}$ satisfies $\abs{\vx_u \times \vx_v}^2 = EG - F^2 > 0$.
+    Hence any region $R = \vx(\Omega)$ with $\vx$ injective on $\Omega \subset U$ has area
+    \begin{equation}\label{eq:s2-area}
+      \operatorname{Area}(R) = \iint_\Omega \sqrt{EG - F^2}\,du\,dv.
+    \end{equation}
+    We write $dA = \abs{\vx_u \times \vx_v}\,du\,dv = \sqrt{EG - F^2}\,du\,dv$ for the surface area element, so the surface integral of a continuous function $f$ over $R$ is $\iint_R f\,dA = \iint_\Omega f\bigl(\vx(u,v)\bigr)\sqrt{EG - F^2}\,du\,dv$.
+\end{enumerate}
+
+\subsection{Local Isometries and Intrinsic Geometry}
+
+Rolling a flat sheet of paper into a cylinder bends the sheet in $\R^3$ without stretching any curve drawn on it.
+Composing one patch with a smooth invertible map between surfaces puts corresponding points at the same coordinates $(u,v) \in U$, motivating the following definition.
+
+\begin{definition}[Local isometry]\label{def:isometry}
+Two regular patches $\vx, \tilde{\vx} \colon U \to \R^3$ on the same open domain $U$ are \emph{isometric} if for every smooth curve $c \colon [a,b] \to U$, the surface curves $\gamma = \vx \circ c$ and $\tilde{\gamma} = \tilde{\vx} \circ c$ have equal length; on any open subset $U_0 \subset U$ where $\vx$ is injective, the induced map $\vx(u,v) \mapsto \tilde{\vx}(u,v)$ is called a \emph{local isometry}.
+More generally, a map $\varphi$ from one surface in $\R^3$ (a union of images of regular patches) to another is a \emph{local isometry} if around every point it is locally represented as $\vx(u,v) \mapsto \tilde{\vx}(u,v)$ for isometric regular patches on a common domain $U_0$ (on which both patches are injective), and two surfaces are \emph{locally isometric} if every point of each has a neighborhood admitting a local isometry onto an open subset of the other.
+\end{definition}
+
+\begin{proposition}\label{prop:isometry-efg}
+Two regular patches $\vx, \tilde{\vx} \colon U \to \R^3$ with first fundamental forms $E, F, G$ and $\tilde{E}, \tilde{F}, \tilde{G}$ are isometric if and only if $E = \tilde{E}$, $F = \tilde{F}$, and $G = \tilde{G}$ everywhere on $U$.
+\end{proposition}
+
+\begin{proof}
+If $E = \tilde{E}$, $F = \tilde{F}$, and $G = \tilde{G}$ on $U$, then \cref{eq:s2-arc-length} gives identical length integrals for $\vx \circ c$ and $\tilde{\vx} \circ c$ along every curve $c$ in $U$.
+
+Conversely, assume $\vx$ and $\tilde{\vx}$ are isometric.
+Fix $(u_0, v_0) \in U$ and $(a,b) \in \R^2$, and pick $\varepsilon > 0$ so that $c(t) = (u_0 + at, v_0 + bt)$ lies in $U$ for $\abs{t} \le \varepsilon$.
+For every $\tau \in [0, \varepsilon]$, equality of lengths on $[0, \tau]$ reads $\int_0^\tau \abs{\gamma'(t)}\,dt = \int_0^\tau \abs{\tilde{\gamma}'(t)}\,dt$.
+Differentiating with respect to $\tau$ at $\tau = 0$ by the Fundamental Theorem of Calculus and squaring gives $\I(w,w) = \tilde{\I}(\tilde{w}, \tilde{w})$ for $w = a\vx_u + b\vx_v$ and $\tilde{w} = a\tilde{\vx}_u + b\tilde{\vx}_v$, that is,
+\[
+  E a^2 + 2F ab + G b^2 = \tilde{E} a^2 + 2\tilde{F} ab + \tilde{G} b^2
+  \quad \text{at } (u_0, v_0) \text{ for all } (a,b) \in \R^2.
+\]
+Testing $(a,b) = (1,0)$ and $(0,1)$ yields $E = \tilde{E}$ and $G = \tilde{G}$; testing $(a,b) = (1,1)$ then gives $E + 2F + G = \tilde{E} + 2\tilde{F} + \tilde{G}$, whence $F = \tilde{F}$ (a special case of polarization; see \cref{ex:s2-polarization}).
+\end{proof}
+
+By \cref{eq:s2-angle,eq:s2-area}, every local isometry automatically preserves angles and areas as well.
+
+\begin{definition}[Intrinsic quantity]\label{def:intrinsic}
+A geometric quantity on a regular patch $\vx \colon U \to \R^3$ is \emph{intrinsic} if it can be expressed solely in terms of $E, F, G$ and their partial derivatives with respect to $u$ and $v$.
+\end{definition}
+
+Intrinsic quantities are invariant under local isometries (\cref{prop:isometry-efg}): they are precisely what our two-dimensional inhabitant can determine without leaving the surface.
+
+\subsection{Examples of Isometric Pairs}
+
+\paragraph{Plane, cylinder, and cone.}
+The unit cylinder $\vx(u,v) = (\cos u, \sin u, v)$ and the flat strip $\tilde{\vx}(u,v) = (u, v, 0)$ on $(0, 2\pi) \times \R$ both satisfy $E = G = 1$ and $F = 0$, so they are isometric (\cref{fig:s2-cylinder-unroll}).
+Likewise, slitting the cone $\vx(u,v) = (v\cos u, v\sin u, v)$ along a ruling unrolls it isometrically onto a planar circular sector with $E = v^2$, $F = 0$, $G = 2$ (\cref{ex:s2-cone-plane}).
+
+\figureplaceholder{fig:s2-cylinder-unroll}{Unrolling the unit cylinder onto a planar strip preserves curve lengths, with $E = G = 1$ and $F = 0$ on both patches.}{Three stages left to right: a unit cylinder slit along a vertical generator carrying an $(u,v)$ grid and a helix; the sheet partially uncurling; the flat strip $(0, 2\pi) \times [a,b]$ where the grid becomes unit squares and the helix becomes a straight diagonal. Tool: TikZ.}
+
+\paragraph{Catenoid and helicoid.}
+Isometries are not limited to unrolling ruled surfaces onto planes.
+On $U = (-\pi, \pi) \times \R$, the catenoid $\vx(u,v) = (\cosh v\cos u, \cosh v\sin u, v)$ is a waisted surface of revolution containing no straight lines, while the helicoid $\tilde{\vx}(u,v) = (\sinh v\cos u, \sinh v\sin u, u)$ is swept out by straight lines (\cref{fig:s2-catenoid-helicoid}).
+Yet $1 + \sinh^2 v = \cosh^2 v$ implies (\cref{ex:s2-catenoid-helicoid}) that both patches share the exact same metric,
+\begin{equation}\label{eq:catenoid-helicoid-metric}
+  \I = \cosh^2 v\,(du^2 + dv^2),
+\end{equation}
+so they are locally isometric by \cref{prop:isometry-efg}---a surprise we revisit in \cref{sec:examples-intrinsic}.
+
+\figureplaceholder{fig:s2-catenoid-helicoid}{The catenoid (left) and the helicoid (right) share the first fundamental form $\cosh^2 v\,(du^2 + dv^2)$.}{Side-by-side 3D plots over $(-\pi, \pi) \times [-1.5, 1.5]$: the catenoid with circular parallels (blue) and catenary meridians (orange), next to the helicoid with helices (blue) and horizontal rulings (orange), highlighting matching conformal grid squares. Tool: pgfplots.}
+
+\begin{remark}[Historical note]
+Gauss's interest in intrinsic surface geometry grew alongside his work in geodesy.
+Commissioned in 1818 to survey the Kingdom of Hanover, he conducted most of the fieldwork himself in 1821--1825 and invented the \emph{heliotrope} in 1821---a mirror reflecting sunlight across long sightlines---while triangulating peaks whose largest triangle joined Brocken, Hoher Hagen, and Inselsberg; this practical work helped inspire his 1828 memoir \parencite{gauss1828}.
+A famous story from Sartorius von Waltershausen's 1856 biography claims that Gauss measured this mountain triangle to test whether physical space is flat, but historians regard that tale as a legend rather than fact \parencite{miller1972}.
+\end{remark}
+
+We can bend a flat sheet onto a cylinder or cone, yet no mapmaker can wrap it smoothly around a sphere.
+To prove that no isometry exists, we need an invariant that distinguishes them---and in \cref{sec:gauss-map}, following Gauss, we find it by watching how the unit normal $\vn$ turns in $\R^3$.
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s2-efg-examples}
+Compute $E, F, G$ for (a) the sphere $\vx(u,v) = r(\cos v\cos u, \cos v\sin u, \sin v)$ ($r > 0$, $\abs{v} < \pi/2$), (b) the torus $\vx(u,v) = \bigl((R + r\cos v)\cos u, (R + r\cos v)\sin u, r\sin v\bigr)$ ($R > r > 0$), and (c) a general surface of revolution $\vx(u,v) = \bigl(\rho(v)\cos u, \rho(v)\sin u, z(v)\bigr)$ ($\rho > 0$, $\rho'^2 + z'^2 > 0$).
+When do we have $G = 1$ in~(c)?
+\end{exercise}
+
+\begin{exercise}\label{ex:s2-lagrange}
+Prove Lagrange's identity $\abs{\mathbf{a} \times \mathbf{b}}^2 = (\mathbf{a}\cdot\mathbf{a})(\mathbf{b}\cdot\mathbf{b}) - {(\mathbf{a}\cdot\mathbf{b})}^2$ for $\mathbf{a}, \mathbf{b} \in \R^3$ in components, and deduce that $\abs{\vx_u \times \vx_v} = \sqrt{EG - F^2}$ with $EG - F^2 > 0$ on every regular patch.
+\end{exercise}
+
+\begin{exercise}\label{ex:s2-polarization}
+For any symmetric bilinear form $B$ on a real vector space, prove the polarization identity $B(w_1, w_2) = \frac{1}{2}\bigl(B(w_1 + w_2, w_1 + w_2) - B(w_1, w_1) - B(w_2, w_2)\bigr)$.
+Use it to deduce $\I(w_1, w_2) = \tilde{\I}(\tilde{w}_1, \tilde{w}_2)$ directly from $\I(w,w) = \tilde{\I}(\tilde{w}, \tilde{w})$ in \cref{prop:isometry-efg}, concluding that isometries preserve angles and areas.
+\end{exercise}
+
+\begin{exercise}\label{ex:s2-cone-plane}
+Show that the cone $\vx(u,v) = (v\cos u, v\sin u, v)$ on $U = (0, 2\pi) \times (0, \infty)$ has $E = v^2$, $F = 0$, $G = 2$.
+Using planar polar coordinates $(\rho(v)\cos\theta(u), \rho(v)\sin\theta(u), 0)$, construct an explicit planar patch $\tilde{\vx} \colon U \to \R^3$ isometric to $\vx$, and find the opening angle of the resulting sector.
+\end{exercise}
+
+\begin{exercise}\label{ex:s2-catenoid-helicoid}
+Compute $\vx_u, \vx_v$ and $E, F, G$ for the catenoid $\vx(u,v) = (\cosh v\cos u, \cosh v\sin u, v)$ and the helicoid $\tilde{\vx}(u,v) = (\sinh v\cos u, \sinh v\sin u, u)$, verifying \cref{eq:catenoid-helicoid-metric}.
+\end{exercise}

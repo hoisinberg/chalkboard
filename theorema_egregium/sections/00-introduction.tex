@@ -1,2 +1,192 @@
 % Owner: writer a. Draft according to outline.md §0 and drafting-guide.md.
 \section{Introduction}\label{sec:intro}
+
+These notes are built around a single question:
+\emph{can a creature living on a surface detect that the surface is curved?}
+The answer, discovered by Carl Friedrich Gauss in the 1820s,
+is one of the most surprising results of classical geometry,
+and the goal of these notes is to state it precisely and prove it.
+Before any definitions, here are three everyday puzzles that all turn out to be the same question.
+
+\subsection{Three puzzles}\label{sec:s0-puzzles}
+
+\paragraph{Map-making.}
+Every flat map of the Earth distorts something.
+Mercator's projection gets the angles between directions right,
+but it inflates areas near the poles:
+on a Mercator map Greenland looks about as large as Africa,
+although Africa is roughly fourteen times larger (\cref{fig:s0-mercator-globe}).
+Equal-area projections repair the areas, but only by shearing shapes.
+Is this a failure of cartographers, still waiting for a cleverer projection?
+Or is it a theorem, saying that no perfect map can exist?
+Gauss had professional reasons to care:
+he spent years in the 1820s surveying the Kingdom of Hanover,
+turning angle measurements on the curved Earth into maps on flat paper
+(\cref{sec:surfaces} tells the story).
+
+\figureplaceholder{fig:s0-mercator-globe}%
+{A globe and a Mercator map of the same world. Mercator preserves angles but not areas.}%
+{Two panels side by side (may be schematic). Left: an orthographic view of a globe with a
+latitude--longitude grid every $30^\circ$ and the outlines of Greenland and Africa shaded in two
+colors. Right: the Mercator projection of the same grid, with meridians as equally spaced vertical
+lines and parallels spaced increasingly far apart toward the poles, and the same two regions shaded
+in the same colors, so that Greenland visibly appears comparable in size to Africa. Tool: pgfplots
+(2D) for the map grid, tikz-3dplot or TikZ for the globe.}
+
+\paragraph{A two-dimensional inhabitant.}
+Imagine a creature that lives \emph{in} a surface, as flat as a shadow.
+It can stretch strings between points and measure their lengths,
+measure the angle between two strings,
+and measure the area of a region by tiling it.
+But it cannot step off the surface, and it cannot look at its world from outside.
+What can such a creature learn about the shape of its world?
+Can it tell a plane from a sphere, or a sphere from a saddle?
+The measurements available to the inhabitant are called the
+\emph{intrinsic geometry} of the surface;
+\cref{sec:surfaces} makes this notion precise.
+
+\paragraph{Paper and pizza.}
+A sheet of paper rolls into a cylinder without stretching or tearing,
+so every length measured on the paper stays the same (\cref{fig:s0-paper-cylinder}).
+Yet the same sheet cannot be wrapped smoothly around a ball:
+however you try, it crumples.
+And anyone who has held a floppy slice of pizza by its crust knows
+that the tip droops toward the plate,
+until you fold the crust into a U-shape;
+then the slice suddenly stiffens and stays straight.
+Why can paper become a cylinder but not a sphere,
+and why does folding the crust stop the droop?
+
+\figureplaceholder{fig:s0-paper-cylinder}%
+{A flat sheet of paper rolls into a cylinder without stretching.}%
+{Three stages from left to right: a flat rectangle with a square grid drawn on it, the same
+rectangle partially curled, and a closed cylinder. The grid lines remain straight along the axis
+of the cylinder and become circles around it, and grid squares keep their size, to show that
+lengths and angles are unchanged. Use one color for the grid and light shading for the paper.
+Tool: TikZ or tikz-3dplot.}
+
+\subsection{The remarkable theorem}\label{sec:s0-theorem}
+
+Gauss attached to each point of a surface a number $K$,
+now called the \emph{Gaussian curvature}.
+His definition is \emph{extrinsic}:
+it measures how quickly the unit normal vector of the surface turns as one moves around in space,
+something the two-dimensional inhabitant can neither see nor measure.
+His great discovery is that $K$ is nevertheless intrinsic.
+
+\begin{quote}
+\textbf{Theorema Egregium} (informal version).
+The Gaussian curvature of a surface can be computed from lengths measured within the surface alone.
+In particular, if one surface can be bent onto another without stretching,
+then the Gaussian curvatures at corresponding points are equal.
+\end{quote}
+
+The precise statement is \cref{thm:egregium}, and it resolves all three puzzles.
+A plane has $K = 0$ everywhere, while a sphere of radius $r$ has $K = 1/r^2$;
+so no region of the Earth can be mapped onto paper with all lengths correct (up to scale),
+and every map must distort something (\cref{cor:no-flat-map}).
+The inhabitant can detect curvature after all,
+by measuring distances carefully enough.
+A cylinder also has $K = 0$, which is why paper rolls into one,
+but paper cannot be bent into a sphere.
+Finally, $K$ turns out to be the product $\kappa_1\kappa_2$ of the largest and smallest bending
+of the surface in different directions (\cref{sec:shape-operator}).
+The pizza starts flat, with $K = 0$, and bending does not change $K$.
+Folding the crust makes one of the two curvatures nonzero,
+so the other must vanish:
+the slice can no longer bend along its length, and the tip cannot droop
+(\cref{sec:examples-intrinsic}).
+
+Why is this surprising?
+Because for curves the analogous statement is false.
+As \cref{sec:curves} explains,
+the curvature of a curve measures how fast its unit normal turns,
+exactly as Gauss's $K$ does for surfaces,
+but a one-dimensional inhabitant can never detect it:
+a circle and a straight line look identical from inside (\cref{rem:curves-extrinsic}).
+Curvature of curves is always extrinsic.
+That the curvature of surfaces is intrinsic is a genuinely two-dimensional phenomenon,
+and it is not at all obvious from the definition.
+
+\begin{remark}[Historical note]\label{rem:s0-history}
+Gauss presented his memoir \emph{Disquisitiones generales circa superficies curvas}
+(``General investigations of curved surfaces'')
+to the Royal Society of G\"ottingen on 8~October 1827,
+and it was published in 1828 in volume~6 of the
+\emph{Commentationes Societatis Regiae Scientiarum Gottingensis Recentiores}~\parencite{gauss1828}.
+An English translation by Morehead and Hiltebeitel is available~\parencite{gauss1902translation},
+and another appears with commentary in~\textcite{spivak1999v2}.
+Gauss called the result about the invariance of $K$ a \emph{theorema egregium};
+the Latin word \emph{egregium} means ``remarkable''.
+\end{remark}
+
+\subsection{Roadmap}\label{sec:s0-roadmap}
+
+The notes follow the path of the introduction:
+first define curvature by turning normals,
+then ask what the inhabitant can measure,
+and finally prove that the two meet.
+\begin{itemize}
+  \item \Cref{sec:curves} defines the curvature of a plane curve as the rate at which its unit normal turns,
+    using the \emph{Gauss map} of the curve into the unit circle,
+    and shows that this curvature is invisible from inside the curve.
+  \item \Cref{sec:surfaces} introduces surface patches and the first fundamental form $\I$,
+    which records everything the inhabitant can measure,
+    and defines what it means for a quantity to be \emph{intrinsic}.
+  \item \Cref{sec:gauss-map} defines Gaussian curvature as Gauss did:
+    as the ratio of the area swept out by the unit normal on the unit sphere to the area on the surface.
+  \item \Cref{sec:shape-operator} relates $K$ to the bending of the surface in each direction,
+    through the shape operator, the second fundamental form $\II$ and the principal curvatures,
+    and shows that the mean curvature $H$ is \emph{not} intrinsic.
+    Is $K$?
+  \item \Cref{sec:index-notation} introduces index notation,
+    which keeps the computations of the next two sections readable.
+  \item \Cref{sec:christoffel} expands the second derivatives of a patch in a moving frame
+    and shows that their tangential parts, the Christoffel symbols, depend only on $\I$.
+  \item \Cref{sec:egregium} proves the Theorema Egregium by comparing mixed third derivatives.
+  \item \Cref{sec:examples-intrinsic} recomputes $K$ for familiar surfaces from $\I$ alone,
+    including the catenoid and the helicoid, and settles the pizza puzzle.
+  \item \Cref{sec:epilogue} returns to map-making,
+    previews the Gauss--Bonnet theorem,
+    and points to further reading.
+\end{itemize}
+Each section ends with exercises; hints and answers are in \cref{sec:hints}.
+
+\subsection{Prerequisites and notation}\label{sec:s0-notation}
+
+We assume multivariable calculus
+(partial derivatives, the chain rule, dot and cross products, and change of variables in double integrals)
+and basic linear algebra
+($2\times 2$ matrices, determinants, and eigenvalues of symmetric matrices).
+Everything about curvature, including curves, is built from scratch.
+Throughout, ``smooth'' means infinitely differentiable,
+surfaces are given by smooth regular local parametrizations,
+and every result is local;
+no manifolds are needed.
+Our sign conventions agree with those
+of do~Carmo~\parencite{docarmo2016}, \textcite{pressley2010} and \textcite{oneill2006},
+which are good companions to these notes.
+\Cref{tab:s0-notation} collects the main notation and where it is introduced.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main notation.}\label{tab:s0-notation}
+  \begin{tabular}{@{}p{0.3\linewidth}p{0.45\linewidth}l@{}}
+    \hline
+    Symbol & Meaning & Introduced in \\
+    \hline
+    \rule{0pt}{2.4ex}$\gamma(s)$, $T$, $\nu$, $\kappa$ & plane curve by arc length, unit tangent, unit normal, signed curvature & \cref{sec:curves} \\
+    $\vx(u,v)$; $\vx_u$, $\vx_v$ & surface patch; its partial derivatives & \cref{sec:surfaces} \\[0.8ex]
+    $\vn = \dfrac{\vx_u \times \vx_v}{\abs{\vx_u \times \vx_v}}$ & unit normal & \cref{sec:surfaces} \\[1.1ex]
+    $\I$; $E$, $F$, $G$ & first fundamental form and its coefficients & \cref{sec:surfaces} \\
+    $K$ & Gaussian curvature & \cref{sec:gauss-map} \\
+    $S = -d\vn$ & shape operator & \cref{sec:shape-operator} \\
+    $\II$; $L$, $M$, $N$ & second fundamental form and its coefficients & \cref{sec:shape-operator} \\
+    $\kappa_n$; $\kappa_1$, $\kappa_2$; $H$ & normal, principal and mean curvatures & \cref{sec:shape-operator} \\
+    $g_{ij}$, $g^{ij}$, $h_{ij}$ & index notation for $\I$, its inverse, and $\II$ & \cref{sec:index-notation} \\[0.3ex]
+    $\Gamma^k_{ij}$ & Christoffel symbols & \cref{sec:christoffel} \\[0.4ex]
+    \hline
+  \end{tabular}
+\end{table}
+
+We begin where the story is simplest and the contrast is sharpest: with curves.

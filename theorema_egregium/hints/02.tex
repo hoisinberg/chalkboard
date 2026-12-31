@@ -1,2 +1,23 @@
 % Owner: writer b. Hints and answers for the exercises in §2.
 \subsection{Surfaces and Intrinsic Geometry}
+
+\paragraph{\Cref{ex:s2-efg-examples}.}
+(a) $E = r^2\cos^2 v$, $F = 0$, $G = r^2$.
+(b) $E = {(R + r\cos v)}^2$, $F = 0$, $G = r^2$.
+(c) From $\vx_u = (-\rho\sin u, \rho\cos u, 0)$ and $\vx_v = (\rho'\cos u, \rho'\sin u, z')$, we get $E = \rho^2$, $F = 0$, and $G = \rho'^2 + z'^2$, so $G = 1$ precisely when the profile curve is parametrized by arc length.
+
+\paragraph{\Cref{ex:s2-lagrange}.}
+Expand ${(a_2 b_3 - a_3 b_2)}^2 + {(a_3 b_1 - a_1 b_3)}^2 + {(a_1 b_2 - a_2 b_1)}^2$ and add and subtract $a_1^2 b_1^2 + a_2^2 b_2^2 + a_3^2 b_3^2$ to obtain $(a_1^2 + a_2^2 + a_3^2)(b_1^2 + b_2^2 + b_3^2) - {(a_1 b_1 + a_2 b_2 + a_3 b_3)}^2$.
+Setting $\mathbf{a} = \vx_u$ and $\mathbf{b} = \vx_v$ gives $\abs{\vx_u \times \vx_v}^2 = EG - F^2 > 0$.
+
+\paragraph{\Cref{ex:s2-polarization}.}
+Expand $B(w_1 + w_2, w_1 + w_2) = B(w_1, w_1) + 2B(w_1, w_2) + B(w_2, w_2)$ by bilinearity and symmetry, then solve for $B(w_1, w_2)$.
+Applying this to $\I$ and $\tilde{\I}$ yields $\I(w_1, w_2) = \tilde{\I}(\tilde{w}_1, \tilde{w}_2)$ for all tangent vectors, so angles and areas (which depend only on $\I$) agree as well.
+
+\paragraph{\Cref{ex:s2-cone-plane}.}
+Here $\vx_u = (-v\sin u, v\cos u, 0)$ and $\vx_v = (\cos u, \sin u, 1)$, giving $E = v^2$, $F = 0$, $G = 2$.
+Matching $\rho'^2\,dv^2 + \rho^2\theta'^2\,du^2 = 2\,dv^2 + v^2\,du^2$ via $\rho(v) = \sqrt{2}\,v$ and $\theta(u) = u/\sqrt{2}$ yields $\tilde{\vx}(u,v) = \bigl(\sqrt{2}\,v\cos(u/\sqrt{2}), \sqrt{2}\,v\sin(u/\sqrt{2}), 0\bigr)$, a planar sector of opening angle $\sqrt{2}\pi$.
+
+\paragraph{\Cref{ex:s2-catenoid-helicoid}.}
+Catenoid: $\vx_u = (-\cosh v\sin u, \cosh v\cos u, 0)$ and $\vx_v = (\sinh v\cos u, \sinh v\sin u, 1)$ give $E = \cosh^2 v$, $F = 0$, $G = \sinh^2 v + 1 = \cosh^2 v$.
+Helicoid: $\tilde{\vx}_u = (-\sinh v\sin u, \sinh v\cos u, 1)$ and $\tilde{\vx}_v = (\cosh v\cos u, \cosh v\sin u, 0)$ give $\tilde{E} = \sinh^2 v + 1 = \cosh^2 v$, $\tilde{F} = 0$, $\tilde{G} = \cosh^2 v$.

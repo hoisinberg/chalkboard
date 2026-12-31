@@ -1,2 +1,156 @@
 % Owner: writer d. Draft according to outline.md §6 and drafting-guide.md.
 \section{Gauss Formulas and Christoffel Symbols}\label{sec:christoffel}
+
+With the index dictionary from \cref{sec:index-notation} (\cref{tab:dictionary}) in place, we can study how a surface bends and stretches from point to point by differentiating its tangent vectors and unit normal.
+Throughout this section, $\vx\colon U \to \R^3$ is a smooth regular surface patch (\cref{def:regular-patch}) in coordinates $(u^1, u^2) = (u, v)$, with partial derivatives $\vx_i = \partial_i \vx$, metric $g_{ij} = \vx_i \cdot \vx_j$, inverse metric $g^{ij}$, and second-fundamental-form coefficients $h_{ij} = \vx_{ij} \cdot \vn$.
+As in \cref{sec:index-notation}, any index repeated once as an upper index and once as a lower index in a single product is summed over $\set{1, 2}$.
+
+\subsection{The Moving Frame, Gauss Formulas, and Weingarten Equations}
+
+For a plane curve in \cref{sec:curves}, we tracked the orthonormal pair $(T, \nu)$ along the curve and expressed $T'$ and $\nu'$ back in terms of $T$ and $\nu$.
+On a surface patch $\vx\colon U \to \R^3$, the natural analogue is the \emph{moving frame} $(\vx_1, \vx_2, \vn)$ attaching two coordinate tangent vectors and one unit normal to each point (\cref{fig:s6-moving-frame}).
+Note that $\vx_1$ and $\vx_2$ need not be unit or orthogonal (their lengths and angle are encoded by $g_{ij}$), whereas $\vn$ has unit length and is perpendicular to both.
+
+\begin{lemma}[Moving frame]\label{lem:s6-moving-frame}
+At every point $(u^1, u^2) \in U$ of a regular surface patch $\vx\colon U \to \R^3$, the triple $(\vx_1, \vx_2, \vn)$ is a basis of $\R^3$.
+\end{lemma}
+
+\begin{proof}
+Regularity means $\vx_1 \times \vx_2 \neq \mathbf{0}$, so $\vx_1$ and $\vx_2$ are linearly independent, while $\vn = (\vx_1 \times \vx_2)/\abs{\vx_1 \times \vx_2}$ satisfies $\vn \cdot \vx_1 = \vn \cdot \vx_2 = 0$ and $\vn \cdot \vn = 1$.
+If $c^1 \vx_1 + c^2 \vx_2 + c^3 \vn = \mathbf{0}$ for scalars $c^1, c^2, c^3 \in \R$, dotting with $\vn$ gives $c^3 = 0$, and linear independence of $\vx_1, \vx_2$ then forces $c^1 = c^2 = 0$.
+Three linearly independent vectors in $\R^3$ form a basis of $\R^3$.
+\end{proof}
+
+\figureplaceholder{fig:s6-moving-frame}{The moving frame $(\vx_1, \vx_2, \vn)$ transported along a coordinate curve on a regular surface patch.}{A 3D diagram in \texttt{tikz-3dplot} (adapting the surface-patch diagram from \cref{sec:surfaces}): a curved surface patch with a grid of $u^1$- and $u^2$-coordinate curves, one highlighted $u^1$-curve in dark blue, and the triad $(\vx_1, \vx_2, \vn)$ drawn at two nearby points along that curve---tangent vectors $\vx_1$ (blue) and $\vx_2$ (teal) in small shaded tangent planes, and unit normal $\vn$ (crimson) perpendicular to each plane.}
+
+Because $(\vx_1, \vx_2, \vn)$ is a basis of $\R^3$ at every point of $U$, each second partial derivative $\vx_{ij} = \partial_j \vx_i$ ($i, j \in \set{1, 2}$) resolves uniquely into a tangential part plus a normal part: $\vx_{ij} = \Gamma^k_{ij} \vx_k + c_{ij} \vn$, where $\Gamma^k_{ij} \vx_k = \Gamma^1_{ij} \vx_1 + \Gamma^2_{ij} \vx_2$.
+Dotting both sides with $\vn$ and using $\vx_k \cdot \vn = 0$ and $\vn \cdot \vn = 1$ identifies the normal coefficient as $c_{ij} = \vx_{ij} \cdot \vn = h_{ij}$ (\cref{def:second-fundamental-form}, \cref{tab:dictionary}).
+We thus obtain the \emph{Gauss formulas}:
+\begin{equation}\label{eq:gauss-formulas}
+\vx_{ij} = \Gamma^k_{ij} \vx_k + h_{ij} \vn \qquad (i, j \in \set{1, 2}).
+\end{equation}
+
+\begin{definition}[Christoffel symbols]\label{def:s6-christoffel}
+For a smooth regular surface patch $\vx\colon U \to \R^3$, the eight functions $\Gamma^k_{ij}\colon U \to \R$ ($i, j, k \in \set{1, 2}$) uniquely determined by the Gauss formulas (\cref{eq:gauss-formulas}) are called the \emph{Christoffel symbols} of the patch $\vx$.
+\end{definition}
+
+Since $\vx$ is smooth, $\vx_{12} = \vx_{21}$ (and $h_{12} = h_{21}$), so linear independence of $(\vx_1, \vx_2, \vn)$ implies symmetry in the lower indices:
+\begin{equation}\label{eq:s6-christoffel-symmetry}
+\Gamma^k_{ij} = \Gamma^k_{ji} \qquad (i, j, k \in \set{1, 2}).
+\end{equation}
+Thus the eight symbols reduce to six functions: $\Gamma^1_{11}$, $\Gamma^2_{11}$, $\Gamma^1_{12} = \Gamma^1_{21}$, $\Gamma^2_{12} = \Gamma^2_{21}$, $\Gamma^1_{22}$, and $\Gamma^2_{22}$.
+
+To close our differentiation rules for the moving frame, we also express the normal derivatives $\vn_i = \partial_i \vn$ in $(\vx_1, \vx_2, \vn)$, translating the shape-operator relation $S(\vx_i) = -\vn_i$ (\cref{def:shape-operator}, \cref{prop:weingarten-matrix}) into index notation.
+
+\begin{proposition}[Weingarten equations]\label{prop:s6-weingarten}
+On any smooth regular surface patch $\vx\colon U \to \R^3$, the partial derivatives of the unit normal satisfy
+\begin{equation}\label{eq:weingarten-equations}
+\vn_i = -h_i{}^k \vx_k \qquad (i \in \set{1, 2}),
+\end{equation}
+where $h_i{}^k = g^{kl} h_{li}$.
+\end{proposition}
+
+\begin{proof}
+Differentiating $\vn \cdot \vn = 1$ gives $2\,\vn_i \cdot \vn = 0$, so $\vn_i$ is tangent to the surface: $\vn_i = a_i{}^m \vx_m$ for unique scalars $a_i{}^1, a_i{}^2$.
+Dotting with $\vx_l$ yields $\vn_i \cdot \vx_l = a_i{}^m g_{ml}$, whereas differentiating $\vn \cdot \vx_l = 0$ with respect to $u^i$ gives $\vn_i \cdot \vx_l = -\vx_{li} \cdot \vn = -h_{li}$.
+Multiplying $a_i{}^m g_{ml} = -h_{li}$ by $g^{kl}$, summing over $l$, and using $g_{ml} g^{kl} = \delta^k_m$ yields $a_i{}^k = -g^{kl} h_{li} = -h_i{}^k$, proving \cref{eq:weingarten-equations}.
+\end{proof}
+
+Together, \cref{eq:gauss-formulas,eq:weingarten-equations} express every first derivative of the moving frame $(\vx_1, \vx_2, \vn)$ linearly back in terms of $(\vx_1, \vx_2, \vn)$ itself.
+
+\subsection{The Christoffel Symbols Are Intrinsic}
+
+At first glance, $\Gamma^k_{ij}$ looks extrinsic: it comes from projecting the ambient acceleration $\vx_{ij} \in \R^3$ onto the tangent plane.
+Can our two-dimensional inhabitant, who knows only the metric $g_{ij}$ (\cref{def:intrinsic}), compute $\Gamma^k_{ij}$ without stepping into $\R^3$?
+Dotting \cref{eq:gauss-formulas} with $\vx_l$ kills the normal term:
+\begin{equation}\label{eq:s6-projection}
+\vx_{ij} \cdot \vx_l = \Gamma^m_{ij} (\vx_m \cdot \vx_l) = \Gamma^m_{ij} g_{ml}.
+\end{equation}
+To express $\vx_{ij} \cdot \vx_l$ via the metric, note that $\partial_i g_{jl} = \vx_{ji} \cdot \vx_l + \vx_j \cdot \vx_{li} = \vx_{ij} \cdot \vx_l + \vx_j \cdot \vx_{il}$ mixes two different dot products.
+Permuting $(i, j, l)$ cyclically and adding the first two derivatives while subtracting the third cancels the unwanted pair.
+
+\begin{lemma}[Metric formula for the Christoffel symbols]\label{lem:christoffel}
+On any smooth regular surface patch $\vx\colon U \to \R^3$, the Christoffel symbols satisfy
+\begin{equation}\label{eq:s6-christoffel-metric}
+\Gamma^k_{ij} = \frac{1}{2} g^{kl}\bigl(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij}\bigr) \qquad (i, j, k \in \set{1, 2}).
+\end{equation}
+In particular, every $\Gamma^k_{ij}$ is a smooth function on $U$ depending only on $E, F, G$ and their first partial derivatives, and is therefore intrinsic (\cref{def:intrinsic}).
+\end{lemma}
+
+\begin{proof}
+Fix $i, j, l \in \set{1, 2}$ and differentiate $g_{jl} = \vx_j \cdot \vx_l$, $g_{il} = \vx_i \cdot \vx_l$, and $g_{ij} = \vx_i \cdot \vx_j$ (recalling $\partial_b \vx_a = \vx_{ab}$):
+\[
+\partial_i g_{jl} = \vx_{ji} \cdot \vx_l + \vx_j \cdot \vx_{li}, \qquad
+\partial_j g_{il} = \vx_{ij} \cdot \vx_l + \vx_i \cdot \vx_{lj}, \qquad
+\partial_l g_{ij} = \vx_{il} \cdot \vx_j + \vx_i \cdot \vx_{jl}.
+\]
+By symmetry of mixed partials ($\vx_{ji} = \vx_{ij}$, $\vx_{li} = \vx_{il}$, $\vx_{lj} = \vx_{jl}$), adding the first two equations and subtracting the third cancels $\vx_j \cdot \vx_{li} - \vx_{il} \cdot \vx_j = 0$ and $\vx_i \cdot \vx_{lj} - \vx_i \cdot \vx_{jl} = 0$, leaving $\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij} = 2\,\vx_{ij} \cdot \vx_l$.
+By \cref{eq:s6-projection}, this reads $\Gamma^m_{ij} g_{ml} = \frac{1}{2}(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})$.
+Multiplying both sides by $g^{kl}$ and summing over $l$ uses $g_{ml} g^{kl} = \delta^k_m$ to isolate $\Gamma^k_{ij}$, proving \cref{eq:s6-christoffel-metric}.
+Since $(g_{ij})$ and $(g^{kl})$ are built rationally from the smooth functions $E, F, G$ (with denominator $EG - F^2 > 0$; \cref{tab:dictionary}), each $\Gamma^k_{ij}$ is smooth on $U$ and depends only on $E, F, G$ and their first derivatives, so it is intrinsic (\cref{def:intrinsic}).
+\end{proof}
+
+\Cref{lem:christoffel} is half of the miracle behind the Theorema Egregium: bending a flat sheet into a cylinder alters the normal part $h_{ij}\vn$ of $\vx_{ij}$, yet the tangential coefficients $\Gamma^k_{ij}$ are completely fixed by the metric (\cref{prop:isometry-efg}).
+
+\subsection{Explicit \texorpdfstring{$E, F, G$}{E, F, G} Formulas and the Orthogonal Case}
+
+Unpacking \cref{lem:christoffel} into classical coordinates $(u^1, u^2) = (u, v)$ with $(g_{ij}) = \begin{psmallmatrix} E & F \\ F & G \end{psmallmatrix}$ and $(g^{kl}) = \frac{1}{EG - F^2}\begin{psmallmatrix} G & -F \\ -F & E \end{psmallmatrix}$ is straightforward.
+Writing $c_{ijl} = \frac{1}{2}(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})$, one finds for $(i, j) = (1, 1)$ that $c_{111} = \frac{1}{2}E_u$ and $c_{112} = F_u - \frac{1}{2}E_v$, whence $\Gamma^k_{11} = g^{k1}c_{111} + g^{k2}c_{112}$.
+Repeating for $(i, j) = (1, 2)$ and $(2, 2)$ (\cref{ex:s6-efg-formulas}) gives all six Christoffel symbols with denominator $2(EG - F^2)$:
+\begin{align}
+\Gamma^1_{11} &= \frac{G E_u - 2F F_u + F E_v}{2(EG - F^2)}, &
+\Gamma^2_{11} &= \frac{2E F_u - E E_v - F E_u}{2(EG - F^2)}, \nonumber \\[3pt]
+\Gamma^1_{12} &= \frac{G E_v - F G_u}{2(EG - F^2)}, &
+\Gamma^2_{12} &= \frac{E G_u - F E_v}{2(EG - F^2)}, \label{eq:s6-christoffel-efg} \\[3pt]
+\Gamma^1_{22} &= \frac{2G F_v - G G_u - F G_v}{2(EG - F^2)}, &
+\Gamma^2_{22} &= \frac{E G_v - 2F F_v + F G_u}{2(EG - F^2)}, \nonumber
+\end{align}
+with $\Gamma^1_{21} = \Gamma^1_{12}$ and $\Gamma^2_{21} = \Gamma^2_{12}$.
+
+Most of our standard parametrizations (sphere, cylinder, cone, torus, catenoid, helicoid, and surfaces of revolution) have \emph{orthogonal} coordinate curves, meaning $F = 0$ everywhere.
+Setting $F = F_u = F_v = 0$ in \cref{eq:s6-christoffel-efg} replaces $2(EG - F^2)$ by $2EG$ and cancels $G$ or $E$ in each fraction:
+\begin{equation}\label{eq:christoffel-orthogonal}
+\begin{aligned}
+\Gamma^1_{11} &= \frac{E_u}{2E}, & \qquad \Gamma^2_{11} &= -\frac{E_v}{2G}, \\
+\Gamma^1_{12} &= \frac{E_v}{2E}, & \qquad \Gamma^2_{12} &= \frac{G_u}{2G}, \\
+\Gamma^1_{22} &= -\frac{G_u}{2E}, & \qquad \Gamma^2_{22} &= \frac{G_v}{2G},
+\end{aligned}
+\end{equation}
+again with $\Gamma^k_{21} = \Gamma^k_{12}$.
+
+\begin{remark}[Tangential acceleration, and why $\Gamma$ alone is not curvature]\label{rem:s6-polar-warning}
+Along a $u$-coordinate curve $u \mapsto \vx(u, v_0)$, the ambient acceleration is $\vx_{11} = \Gamma^1_{11}\vx_1 + \Gamma^2_{11}\vx_2 + L\vn$.
+The normal push $L\vn$ is invisible to our two-dimensional inhabitant, whereas $\Gamma^1_{11}\vx_1 + \Gamma^2_{11}\vx_2$ is the \emph{tangential acceleration} that the inhabitant measures inside the surface.
+Crucially, nonzero Christoffel symbols do not by themselves indicate curvature: in polar coordinates $\vx(\rho, \theta) = (\rho\cos\theta, \rho\sin\theta, 0)$ ($\rho > 0$) on the flat plane, $E = 1$, $F = 0$, $G = \rho^2$, so \cref{eq:christoffel-orthogonal} gives $\Gamma^1_{22} = -\rho$ and $\Gamma^2_{12} = 1/\rho$ (\cref{ex:s6-polar}), reflecting the inward centripetal acceleration $\vx_{\theta\theta} = -\rho\,\vx_\rho$ of walking around a circle on a flat floor.
+Because $\Gamma^k_{ij}$ depends on the coordinate grid as well as on the surface, detecting true curvature requires differentiating one step further---our goal in \cref{sec:egregium}.
+\end{remark}
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s6-efg-formulas}
+Complete the derivation of \cref{eq:s6-christoffel-efg} from \cref{lem:christoffel} by computing $c_{ijl}$ for $(i, j) = (1, 2)$ and $(2, 2)$ and multiplying by $(g^{kl})$, and check that $F = 0$ gives \cref{eq:christoffel-orthogonal}.
+\end{exercise}
+
+\begin{exercise}\label{ex:s6-polar}
+For polar coordinates $\vx(\rho, \theta) = (\rho\cos\theta, \rho\sin\theta, 0)$ ($\rho > 0$) in the flat plane:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Compute all six Christoffel symbols from $E = 1$, $F = 0$, $G = \rho^2$ using \cref{eq:christoffel-orthogonal}.
+\item Check your answer directly from the Gauss formulas (\cref{eq:gauss-formulas}) by expressing $\vx_{\rho\rho}$, $\vx_{\rho\theta}$, and $\vx_{\theta\theta}$ in the basis $(\vx_\rho, \vx_\theta)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:s6-sphere-revolution}
+Use \cref{eq:christoffel-orthogonal} to compute all six Christoffel symbols for:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item the sphere $\vx(u, v) = r(\cos v\cos u, \cos v\sin u, \sin v)$ ($r > 0$, $\abs{v} < \pi/2$);
+\item a regular surface of revolution $\vx(u, v) = (\rho(v)\cos u, \rho(v)\sin u, z(v))$ ($\rho > 0$, $\rho'^2 + z'^2 > 0$), and simplify when the profile curve is parametrized by arc length ($\rho'^2 + z'^2 = 1$).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:s6-catenoid-helicoid}
+For the catenoid $\vx(u, v) = (\cosh v\cos u, \cosh v\sin u, v)$ and helicoid $\tilde{\vx}(u, v) = (\sinh v\cos u, \sinh v\sin u, u)$:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Use their shared metric (\cref{eq:catenoid-helicoid-metric}) and \cref{eq:christoffel-orthogonal} to compute $\Gamma^k_{ij}$ and verify that $\Gamma^k_{ij} = \tilde{\Gamma}^k_{ij}$.
+\item Check this directly from \cref{eq:gauss-formulas} by decomposing the second partials of $\vx$ and $\tilde{\vx}$, and compare their normal matrices $(h_{ij})$ and $(\tilde{h}_{ij})$.
+\end{enumerate}
+\end{exercise}

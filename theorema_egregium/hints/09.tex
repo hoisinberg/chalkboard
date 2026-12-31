@@ -1,2 +1,18 @@
 % Owner: writer e. Hints and answers for the exercises in §9.
 \subsection{Epilogue}
+
+\paragraph{\Cref{ex:s9-mercator-metric}.}
+Substituting $u = x$ and $dv = (dv/dy)\,dy$ turns $\cos^2 v\,du^2 + dv^2$ into $\cos^2 v\,dx^2 + (dv/dy)^2\,dy^2$, so conformality with $y'(v) > 0$ requires $dy/dv = \sec v$, integrating with $y(0) = 0$ to $y = \ln(\sec v + \tan v)$ (or $v = 2\arctan(e^y) - \pi/2$).
+Since $\cosh y = \frac{1}{2}\bigl((\sec v + \tan v) + (\sec v - \tan v)\bigr) = \sec v$, we get $\cos v = \operatorname{sech} y$ and \cref{eq:mercator-metric}.
+In \cref{cor:orthogonal}, $E = G = \operatorname{sech}^2 y$ gives $G_x = 0$, $E_y/\sqrt{EG} = -2\tanh y$, and $(E_y/\sqrt{EG})_y = -2\operatorname{sech}^2 y$, so $K = 1$.
+
+\paragraph{\Cref{ex:s9-conformal-area}.}
+By the inverse function theorem, restrict to a nonempty open subset $V_0 \subset V$ on which a local inverse defines a regular spherical patch $\hat{\vx}\colon V_0 \to \R^3$ with metric $E\,dx^2 + 2F\,dx\,dy + G\,dy^2$.
+Preserving orthogonality of the planar directions $(1,0), (0,1)$ and of $(1,1), (1,-1)$ forces $F = 0$ and $E = G = \lambda(x,y)^2 > 0$.
+Preserving areas of all small regions $\Omega' \subset V_0$ gives $\iint_{\Omega'} \lambda^2\,dx\,dy = \iint_{\Omega'} dx\,dy$, whence $\lambda^2 = 1$ throughout $V_0$ by continuity;
+thus $E = G = 1$ and $F = 0$, making $\hat{\vx}$ isometric (\cref{prop:isometry-efg}) to the planar patch $(x,y) \mapsto (x,y,0)$ on $V_0$ and contradicting \cref{cor:no-flat-map}.
+
+\paragraph{\Cref{ex:s9-spherical-lune}.}
+Integrating $dA = \cos v\,du\,dv$ over $[0,\alpha] \times [-\pi/2,\pi/2]$ gives $\operatorname{Area}(L_\alpha) = 2\alpha = \iint_{L_\alpha} K\,dA$.
+The equator $v = 0$ splits $L_\alpha$ into two geodesic triangles, each with area $\alpha$ and angles $\alpha, \pi/2, \pi/2$, satisfying $\alpha + \pi/2 + \pi/2 = \pi + \alpha$.
+For $n = 2$ on $L_\alpha$ (angles $\alpha, \alpha$), $(2 - 2)\pi + \iint_{L_\alpha} K\,dA = 2\alpha = \alpha + \alpha$.

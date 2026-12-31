@@ -1,2 +1,22 @@
 % Owner: writer b. Hints and answers for the exercises in §3.
 \subsection{The Gauss Map and Gaussian Curvature}
+
+\paragraph{\Cref{ex:s3-graph-curvature}.}
+Set $\mathbf{m} = \vx_x \times \vx_y = (-f_x, -f_y, 1)$, so $\abs{\mathbf{m}} = \sqrt{1 + f_x^2 + f_y^2}$ and $\mathbf{m}_x \times \mathbf{m}_y = (-f_{xx}, -f_{xy}, 0) \times (-f_{xy}, -f_{yy}, 0) = (0, 0, f_{xx}f_{yy} - f_{xy}^2)$.
+Then $(\mathbf{m}_x \times \mathbf{m}_y) \cdot \mathbf{m} = f_{xx}f_{yy} - f_{xy}^2$, and \cref{prop:gauss-map-area,eq:s3-unnormalized-normal} divide by $\abs{\mathbf{m}}^4 = {(1 + f_x^2 + f_y^2)}^2$.
+
+\paragraph{\Cref{ex:s3-ellipsoid}.}
+Cross $\vx_u$ with $\vx_v$ to get $abc\cos v\,\mathbf{m}$ where $\mathbf{m} = (x/a^2, y/b^2, z/c^2)$ and $\abs{\vx_u \times \vx_v} = abc\cos v\,\abs{\mathbf{m}}$.
+Since $\mathbf{m}_u \times \mathbf{m}_v = \frac{\cos v}{abc}\,\vx$ and $\vx \cdot \mathbf{m} = x^2/a^2 + y^2/b^2 + z^2/c^2 = 1$, \cref{prop:gauss-map-area,eq:s3-unnormalized-normal} give $K = 1/\bigl(a^2 b^2 c^2\abs{\mathbf{m}}^4\bigr)$, which reduces to $1/r^2$ when $a = b = c = r$.
+
+\paragraph{\Cref{ex:s3-sphere-total-curvature}.}
+The longitude-latitude patch covers $S_r^2$ up to a meridian semicircle of zero area, with $dA = r^2\cos v\,du\,dv$, so $\iint_{S_r^2} K\,dA = \int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2} (1/r^2)\,r^2\cos v\,dv\,du = 4\pi$.
+Equivalently, integrating \cref{prop:gauss-map-area} equates $\iint_{S_r^2} K\,dA$ to the signed area of $\vn(S_r^2)$, and $\vn(\vx) = \vx/r$ maps $S_r^2$ bijectively and orientation-preservingly onto the unit sphere $S^2$, which has area $4\pi$.
+
+\paragraph{\Cref{ex:s3-monkey-saddle}.}
+By \cref{ex:s3-graph-curvature} with $f(x,y) = x^3 - 3xy^2$, we have $f_x^2 + f_y^2 = 9{(x^2 + y^2)}^2$ and $f_{xx}f_{yy} - f_{xy}^2 = -36(x^2 + y^2)$, so $K(x,y) = -36(x^2 + y^2)/{\bigl(1 + 9{(x^2 + y^2)}^2\bigr)}^2$ ($K(0,0) = 0$ and $K < 0$ elsewhere).
+Since $f_x$ and $f_y$ are even under $(x,y) \mapsto (-x,-y)$, $\vn(-x,-y) = \vn(x,y)$ wraps punctured neighborhoods of $(0,0)$ twice around $(0,0,1) \in S^2$.
+
+\paragraph{\Cref{ex:s3-surface-of-revolution}.}
+Write $\vx_u \times \vx_v = \rho\,\mathbf{m}$ with $\mathbf{m} = (z'\cos u, z'\sin u, -\rho')$ and $\abs{\mathbf{m}} = \sqrt{\rho'^2 + z'^2}$; then $\mathbf{m}_u \times \mathbf{m}_v = (-z'\rho''\cos u, -z'\rho''\sin u, -z'z'')$ gives $(\mathbf{m}_u \times \mathbf{m}_v) \cdot \mathbf{m} = z'(\rho'z'' - \rho''z')$, and \cref{prop:gauss-map-area,eq:s3-unnormalized-normal} divide by $\rho\abs{\mathbf{m}}^4$.
+When $\rho'^2 + z'^2 = 1$, differentiating yields $\rho'\rho'' + z'z'' = 0$, so $z'(\rho'z'' - \rho''z') = -\rho''(\rho'^2 + z'^2) = -\rho''$ and $K = -\rho''/\rho$.

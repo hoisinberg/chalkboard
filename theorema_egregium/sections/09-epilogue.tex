@@ -1,2 +1,94 @@
 % Owner: writer e. Draft according to outline.md §9 and drafting-guide.md.
 \section{Epilogue}\label{sec:epilogue}
+
+We began in \cref{sec:intro} with three questions: why every flat world map distorts, how a two-dimensional surface inhabitant can detect curvature from within, and why folding a pizza crust stiffens the slice.
+Having settled the pizza puzzle in \cref{sec:examples-intrinsic}, we close by answering the cartographer and the surface surveyor---and pointing toward the geometry and physics that grew out of Gauss's theorem.
+
+\paragraph{Why every flat map distorts.}
+Cartographers have known empirically for centuries that no flat map of the Earth preserves all distances.
+The Theorema Egregium turns this experience into an immediate theorem.
+
+\begin{corollary}\label{cor:no-flat-map}
+Let $r > 0$.
+No open region of a sphere of radius $r$ is locally isometric to an open region of the plane: for any nonempty open set $U \subset \R^2$, no regular patch $\vx\colon U \to \R^3$ lying on a sphere of radius $r$ is isometric (\cref{def:isometry}) to a regular patch $\tilde{\vx}\colon U \to \R^3$ lying in a plane.
+\end{corollary}
+
+\begin{proof}
+Suppose such isometric regular patches $\vx, \tilde{\vx}\colon U \to \R^3$ exist, and pick a nonempty connected open subset $V \subset U$.
+By \cref{prop:isometry-efg}, $E = \tilde{E}$, $F = \tilde{F}$, and $G = \tilde{G}$ on $V$, so \cref{thm:egregium} gives $K = \tilde{K}$ throughout $V$.
+Because $\tilde{\vx}(V)$ lies in a plane, its unit normal $\tilde{\vn}$ is constant on $V$, so $\tilde{\vn}_u = \tilde{\vn}_v = \mathbf{0}$ and \cref{prop:gauss-map-area} gives $\tilde{K} = 0$.
+Because $\vx(V)$ lies on a sphere $\abs{\vx - \mathbf{c}} = r$, differentiating $(\vx - \mathbf{c})\cdot(\vx - \mathbf{c}) = r^2$ gives $(\vx - \mathbf{c})\cdot\vx_u = (\vx - \mathbf{c})\cdot\vx_v = 0$, so $\vn = \pm(\vx - \mathbf{c})/r$ with constant sign on $V$; hence $\vn_u \times \vn_v = r^{-2}(\vx_u \times \vx_v)$ and \cref{prop:gauss-map-area} gives $K = 1/r^2$.
+Then $1/r^2 = 0$, a contradiction.
+\end{proof}
+
+Forced to give up true distances, practical maps of the unit sphere ($\I = \cos^2 v\,du^2 + dv^2$ in longitude-latitude $(u,v) \in (-\pi,\pi) \times (-\pi/2,\pi/2)$) choose one property to preserve in planar coordinates $(x,y)$ (\cref{fig:s9-map-projections}):
+\begin{itemize}
+  \item \textbf{Mercator (conformal: preserves angles).}
+    Setting $x = u$ and $y = \ln(\sec v + \tan v)$, i.e., $v = 2\arctan(e^y) - \pi/2$, gives $\frac{dv}{dy} = \cos v = \operatorname{sech} y$ and rewrites the spherical metric in map coordinates $(x,y)$ as (\cref{ex:s9-mercator-metric})
+    \begin{equation}\label{eq:mercator-metric}
+      \I = \operatorname{sech}^2 y\,(dx^2 + dy^2).
+    \end{equation}
+    Being a scalar multiple of $dx^2 + dy^2$, the metric in \cref{eq:mercator-metric} preserves all angles (\cref{sec:surfaces});
+    since meridians $u = \text{constant}$ map to parallel vertical lines $x = \text{constant}$, constant compass bearings plot as straight lines---at the cost of inflating areas by $\cosh^2 y = \sec^2 v$ toward the poles.
+  \item \textbf{Lambert's cylindrical projection (preserves areas).}
+    Setting $x = u$ and $y = \sin v$ gives $dx\,dy = \cos v\,du\,dv = \sqrt{EG - F^2}\,du\,dv$, preserving areas everywhere while squashing shapes near $v = \pm\pi/2$.
+  \item \textbf{Gnomonic projection (sends great circles to straight lines).}
+    Projecting from $(0,0,0)$ onto the tangent plane $z = 1$ over $v \in (0, \pi/2)$ via $(x,y) = (\cot v\cos u, \cot v\sin u)$ maps planes through the origin---and hence great circles---to straight lines, while distorting both angles and areas.
+\end{itemize}
+No flat map can do all three; indeed, none is even both conformal and area-preserving (\cref{ex:s9-conformal-area}).
+
+\figureplaceholder{fig:s9-map-projections}{Mercator (left, conformal) versus Lambert cylindrical (right, equal-area) projections of the sphere.}{Two side-by-side 2D pgfplots grids for $u \in [-\pi,\pi]$ (every $30^\circ$) and $v \in [-75^\circ,75^\circ]$ (every $15^\circ$) with shaded Tissot circles at $v = 0^\circ, \pm 30^\circ, \pm 60^\circ$: on the left ($(x,y) = (u, \ln(\sec v + \tan v))$), circles stay round while expanding by $\sec v$; on the right ($(x,y) = (u, \sin v)$), grid cells and ellipses preserve area while flattening vertically toward $y = \pm 1$.}
+
+\paragraph{A glimpse of Gauss--Bonnet.}
+Beyond differentiating $E, F, G$, our surface inhabitant can detect curvature with three taut strings and a protractor.
+Let a \emph{geodesic} be a locally shortest path on the surface (whose acceleration in $\R^3$, when parametrized by arc length or at constant speed, is purely normal to the surface).
+In the 1827 \emph{Disquisitiones} \parencite{gauss1828,gauss1902translation}, Gauss proved that for any simply connected \emph{geodesic triangle} $\Delta$ (a disk-like region bounded by three geodesic arcs) with interior angles $\alpha, \beta, \gamma$ (stated here without proof; see do~Carmo~\parencite{docarmo2016} or Pressley~\parencite{pressley2010}),
+\begin{equation}\label{eq:s9-gauss-bonnet-triangle}
+  \alpha + \beta + \gamma = \pi + \iint_{\Delta} K\,dA.
+\end{equation}
+For example, on the unit sphere ($K = 1$), the first-octant triangle $\Delta$ ($x, y, z \ge 0$, \cref{fig:s9-octant-triangle}) is bounded by the equator and two perpendicular meridians, so it has three right angles and area $\frac{1}{8}(4\pi)$, matching \cref{eq:s9-gauss-bonnet-triangle}:
+\[
+  \frac{3\pi}{2} = \pi + \frac{4\pi}{8}.
+\]
+Thus the inhabitant can detect $K(p)$ simply by measuring the \emph{angle excess} $\alpha + \beta + \gamma - \pi$ of a small geodesic triangle around $p$ and dividing by its area!
+Summing \cref{eq:s9-gauss-bonnet-triangle} over a triangulated closed surface $\Sigma$ leads to the global \emph{Gauss--Bonnet theorem} $\iint_{\Sigma} K\,dA = 2\pi\chi(\Sigma)$, where the \emph{Euler characteristic} $\chi(\Sigma)$ counts $\text{vertices} - \text{edges} + \text{faces}$ of the triangulation (compare \cref{sec:curves} for curves).
+For instance, any sphere of radius $r$---indeed any closed surface topologically a sphere ($\chi = 2$)---has total curvature $\iint_{\Sigma} K\,dA = 4\pi$,
+while on a torus ($\chi = 0$; see \cref{eq:torus-K,sec:examples-intrinsic}) the integrand $K\,dA = \cos v\,du\,dv$ integrates to $0$.
+
+\figureplaceholder{fig:s9-octant-triangle}{The octant geodesic triangle $\Delta$ on the unit sphere has three right angles and area $\pi/2$.}{A 3D tikz-3dplot diagram of the unit sphere showing axes $x,y,z$, the equator, and two perpendicular meridians bounding the shaded octant triangle $\Delta$ ($x,y,z \ge 0$), with right-angle markers labeled $\pi/2$ at $(1,0,0)$, $(0,1,0)$, and $(0,0,1)$ and interior label $\iint_\Delta K\,dA = \pi/2$.}
+
+\begin{remark}[Historical note]
+Gauss's triangle formula (\cref{eq:s9-gauss-bonnet-triangle}) arose alongside his 1821--1825 geodetic survey of Hanover (\cref{sec:surfaces}), where terrestrial triangles carry small spherical excess from the Earth's curvature.
+As noted in \cref{sec:surfaces}, the popular tale from Sartorius von Waltershausen's 1856 memoir that Gauss measured the Brocken--Hoher Hagen--Inselsberg triangle to test whether physical space is flat is regarded by historians as a legend \parencite{miller1972}.
+\end{remark}
+
+\paragraph{Further reading.}
+Where does intrinsic geometry lead next?
+\begin{itemize}
+  \item \textbf{Geodesics and Gauss--Bonnet.}
+    The Christoffel symbols of \cref{sec:christoffel} govern the geodesic equation $\ddot{u}^k + \Gamma^k_{ij}\dot{u}^i\dot{u}^j = 0$ (where dots denote differentiation with respect to arc length $s$) and the full proof of the Gauss--Bonnet theorem;
+    see do~Carmo~\parencite{docarmo2016}, Pressley~\parencite{pressley2010}, O'Neill~\parencite{oneill2006}, Needham~\parencite{needham2021}, or Struik~\parencite{struik1961}.
+  \item \textbf{Riemann's Habilitation lecture and Riemannian geometry.}
+    On 10 June 1854 in G\"{o}ttingen, Bernhard Riemann delivered his Habilitation lecture \emph{\"{U}ber die Hypothesen, welche der Geometrie zu Grunde liegen} (published in 1868 \parencite{riemann1868}), on a topic chosen by Gauss himself.
+    Dispensing with $\R^3$ altogether (as at the end of \cref{sec:examples-intrinsic}), Riemann built $n$-dimensional geometry directly from an intrinsic metric $g_{ij}\,du^i\,du^j$, founding Riemannian geometry \parencite{spivak1999v2}.
+  \item \textbf{General relativity.}
+    In general relativity, gravity is the intrinsic curvature of four-dimensional spacetime: curvature is measured entirely from within by clocks and light rays, and no higher-dimensional ambient space is needed.
+\end{itemize}
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s9-mercator-metric}
+Starting from the unit sphere metric $\I = \cos^2 v\,du^2 + dv^2$ on $(-\pi,\pi) \times (-\pi/2,\pi/2)$, show that coordinates $(x,y) = (u, y(v))$ with $y(0) = 0$ and $y'(v) > 0$ rewrite $\I$ in the conformal (angle-preserving) form $\lambda(y)^2(dx^2 + dy^2)$ if and only if $\frac{dy}{dv} = \sec v$, giving $y = \ln(\sec v + \tan v)$ (or $v = 2\arctan(e^y) - \pi/2$) and \cref{eq:mercator-metric}.
+Then apply \cref{cor:orthogonal} directly to $E = G = \operatorname{sech}^2 y$, $F = 0$ to verify $K = 1$.
+\end{exercise}
+
+\begin{exercise}\label{ex:s9-conformal-area}
+Let $\vx\colon U \to \R^3$ be a regular patch lying on a sphere of radius $r > 0$.
+Prove that there is no smooth map $(u,v) \mapsto (x(u,v), y(u,v))$ from $U$ to an open set $V \subset \R^2$ with nonzero Jacobian determinant $\frac{\partial(x,y)}{\partial(u,v)}$ that is both \emph{conformal} (preserving all angles between intersecting curves) and \emph{area-preserving} (every subregion $\Omega \subset U$ mapped bijectively onto $\Omega' \subset V$ has spherical area equal to the planar area $\iint_{\Omega'} dx\,dy$).
+\emph{(Hint: restrict to a local inverse on an open subset $V_0 \subset V$, express the spherical metric in $(x,y) \in V_0$, and apply \cref{cor:no-flat-map}.)}
+\end{exercise}
+
+\begin{exercise}\label{ex:s9-spherical-lune}
+On the unit sphere, a \emph{spherical lune} $L_\alpha$ ($0 \le u \le \alpha$, $-\pi/2 \le v \le \pi/2$, $\alpha \in (0,2\pi)$) is bounded by two meridians meeting at angle $\alpha$ at both poles.
+Compute $\iint_{L_\alpha} K\,dA = 2\alpha$, check \cref{eq:s9-gauss-bonnet-triangle} after cutting $L_\alpha$ along the equator $v = 0$ into two geodesic triangles, and verify that the geodesic $n$-gon angle-sum formula $(n - 2)\pi + \iint K\,dA$ holds even for $n = 2$ on $L_\alpha$.
+\end{exercise}

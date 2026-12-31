@@ -1,5 +1,44 @@
 \documentclass[11pt]{article}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
 \usepackage{chalkboard}
+\addbibresource{references.bib}
+
+% ---------------------------------------------------------------------------
+% Document-local notation (see drafting-guide.md).
+% Section files must not define macros; request new ones from the coordinator.
+% ---------------------------------------------------------------------------
+\newcommand{\vx}{\mathbf{x}}                 % surface patch
+\newcommand{\vn}{\mathbf{n}}                 % unit normal
+\newcommand{\I}{\ensuremath{\mathrm{I}}}     % first fundamental form
+\newcommand{\II}{\ensuremath{\mathrm{II}}}   % second fundamental form
+
+% Figure placeholder: a framed description plus a real caption and label.
+% Usage: \figureplaceholder{fig:slug}{Caption.}{Description of the intended figure.}
+\newcommand{\figureplaceholder}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.85\linewidth}{\small\textbf{Figure placeholder.} #3}}
+    \caption{#2}\label{#1}
+  \end{figure}}
+
+% ---------------------------------------------------------------------------
+% Selective builds. Build only some parts with, from the chalkboard/ directory:
+%   latexmk -cd -outdir=build/<pair> \
+%     -usepretex='\def\onlysections{02-surfaces,03-gauss-map,hints-02,hints-03}' \
+%     theorema_egregium/theorema_egregium.tex
+% Without \onlysections, everything is built.
+% ---------------------------------------------------------------------------
+\ifdefined\onlysections
+  \edef\next{\noexpand\forcsvlist{\noexpand\listadd\noexpand\selectedsections}{\onlysections}}\next
+\fi
+\newcommand{\includepart}[2]{% {selection key}{file path}
+  \ifdefined\onlysections
+    \xifinlist{#1}{\selectedsections}{\input{#2}}{}%
+  \else
+    \input{#2}%
+  \fi}
+\newcommand{\sectionfile}[1]{\includepart{#1}{sections/#1}}
+\newcommand{\hintsfile}[1]{\includepart{hints-#1}{hints/#1}}
 
 \title{Gaussian Curvature and the Theorema Egregium}
 \author{Michael Qian}
@@ -7,4 +46,30 @@
 
 \begin{document}
 \maketitle
+\tableofcontents
+
+\sectionfile{00-introduction}
+\sectionfile{01-curves}
+\sectionfile{02-surfaces}
+\sectionfile{03-gauss-map}
+\sectionfile{04-shape-operator}
+\sectionfile{05-index-notation}
+\sectionfile{06-christoffel}
+\sectionfile{07-theorema-egregium}
+\sectionfile{08-examples}
+\sectionfile{09-epilogue}
+
+\appendix
+\section{Hints and Answers}\label{sec:hints}
+\hintsfile{01}
+\hintsfile{02}
+\hintsfile{03}
+\hintsfile{04}
+\hintsfile{05}
+\hintsfile{06}
+\hintsfile{07}
+\hintsfile{08}
+\hintsfile{09}
+
+\printbibliography
 \end{document}

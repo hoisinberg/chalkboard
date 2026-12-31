@@ -1,2 +1,162 @@
 % Owner: writer b. Draft according to outline.md §3 and drafting-guide.md.
 \section{The Gauss Map and Gaussian Curvature}\label{sec:gauss-map}
+
+In \cref{sec:curves} we measured the bending of a plane curve by tracking its unit normal $\nu(s)$ on the unit circle $S^1$: the signed curvature $\kappa$ (\cref{def:signed-curvature}) is the limiting signed ratio of arc length on $S^1$ to arc length along the curve.
+Gauss lifted this idea directly to surfaces in $\R^3$.
+Transporting the unit normal $\vn$ of a surface patch to the origin sends each point of the patch to a point on the unit sphere $S^2 = \set{\mathbf{y} \in \R^3 : \abs{\mathbf{y}} = 1}$, and replacing length ratios by area ratios yields a single number at every point---the \emph{Gaussian curvature} $K$.
+
+\subsection{The Gauss Map and Gauss's Area-Ratio Definition}
+
+\begin{definition}[Gauss map]\label{def:gauss-map}
+Let $\vx \colon U \to \R^3$ be a regular patch with unit normal $\vn = (\vx_u \times \vx_v)/\abs{\vx_u \times \vx_v}$.
+The map sending each surface point $p = \vx(u,v)$ (or parameter pair $(u,v) \in U$) to $\vn(u,v) \in S^2$ is called the \emph{Gauss map} of the patch.
+\end{definition}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The Gauss map and curvature for plane curves versus surfaces in $\R^3$.}\label{tab:s3-curve-vs-surface}
+  \begin{tabular}{lll}
+    \hline
+    Feature & Plane curve in $\R^2$ (\cref{sec:curves}) & Surface patch in $\R^3$ \\
+    \hline
+    Gauss map & $\nu \colon \text{curve} \to S^1$ & $\vn \colon \text{surface} \to S^2$ \\
+    Small region at $p$ & Short arc $I$ containing $p$ & Small patch $R$ containing $p$ \\
+    Curvature limit & $\kappa(p) = \lim\limits_{I \to p} \dfrac{\text{signed length of }\nu(I)}{\text{length of }I}$ & $K(p) = \lim\limits_{R \to p} \dfrac{\text{signed area of }\vn(R)}{\operatorname{Area}(R)}$ \\[10pt]
+    Derivative form & $\nu'(s) = -\kappa(s)\,T(s)$ (\cref{eq:normal-turning}) & $\vn_u \times \vn_v = K\,(\vx_u \times \vx_v)$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\Cref{tab:s3-curve-vs-surface} compares the one- and two-dimensional constructions side by side.
+Just as $\kappa$ carries a sign recording which way $\nu$ turns on $S^1$, the numerator of $K(p)$ carries an orientation sign (\cref{fig:s3-gauss-map-regions}).
+Looking down onto $T_p$ against $\vn(p)$, a small loop turning from $\vx_u$ toward $\vx_v$ runs counterclockwise; because $\vn(p)$ is also the outward unit normal to $S^2$ at the image point $\vn(p)$, the tangent plane $T_{\vn(p)}S^2$ inherits the same notion of counterclockwise rotation.
+On a sphere or dome, walking counterclockwise around a small region $R$ tilts $\vn$ outward all around the loop, so $\vn$ traces the boundary of $\vn(R)$ \emph{counterclockwise} on $S^2$ (\emph{orientation-preserving}, sign $+$).
+On a saddle such as $z = xy$, the surface curves upward along the diagonal $y = x$ and downward along $y = -x$, so walking counterclockwise around $R$ causes $\vn$ to trace $\vn(R)$ \emph{clockwise} on $S^2$ (\emph{orientation-reversing}, sign $-$).
+
+\figureplaceholder{fig:s3-gauss-map-regions}{The Gauss map sends a small region $R$ around $p$ to $\vn(R) \subset S^2$, preserving boundary orientation on a sphere (top, $K > 0$) and reversing it on a saddle (bottom, $K < 0$).}{Two 3D rows pairing a surface (left) with $S^2$ (right). Top: sphere of radius $r$ with a counterclockwise loop around $R$ and outward normal $\vn$, mapping to a counterclockwise loop around $\vn(R) \subset S^2$. Bottom: saddle $z = xy$ near the origin with upward normal and counterclockwise loop around $R$, whose normals trace $\vn(R) \subset S^2$ clockwise. Tool: tikz-3dplot.}
+
+\begin{definition}[Gaussian curvature]\label{def:gaussian-curvature}
+Let $\vx \colon U \to \R^3$ be a regular patch and let $p = \vx(u_0, v_0)$.
+The \emph{Gaussian curvature} at $p$ is
+\[
+  K(p) = \lim_{R \to p} \frac{\text{signed area of }\vn(R)}{\operatorname{Area}(R)},
+\]
+taken over surface regions $R = \vx(\Omega)$ for compact smooth domains $\Omega \subset U$ of positive area containing $(u_0, v_0)$ on which $\vx$ is injective, as $\operatorname{diam}(\Omega) \to 0$.
+Here the signed area of $\vn(R)$ equals $+\operatorname{Area}\bigl(\vn(R)\bigr)$ when $\vn$ is injective and orientation-preserving on $R$, and $-\operatorname{Area}\bigl(\vn(R)\bigr)$ when $\vn$ is injective and orientation-reversing on $R$; when $\vn$ folds, overlaps, or degenerates on $R$, its signed area sums the signed spherical areas of injective pieces (vanishing where $\vn$ collapses to a curve or point), so $\abs{\text{signed area of }\vn(R)}$ is bounded above by the multiplicity-counted spherical area swept out by $\vn$ on $R$.
+\end{definition}
+
+\subsection{Computing Gaussian Curvature via Vector Calculus}
+
+\begin{lemma}\label{lem:s3-normal-partials-tangent}
+On any regular patch $\vx \colon U \to \R^3$, the partial derivatives $\vn_u$ and $\vn_v$ lie in the tangent plane $T_p = \Span\set{\vx_u, \vx_v}$.
+Hence $\vn_u \times \vn_v$ is parallel to $\vx_u \times \vx_v$ and to $\vn$.
+\end{lemma}
+
+\begin{proof}
+Differentiating the unit-length identity $\vn \cdot \vn = 1$ with respect to $u$ and $v$ gives $2(\vn_u \cdot \vn) = 0$ and $2(\vn_v \cdot \vn) = 0$.
+Since $T_p = \Span\set{\vx_u, \vx_v}$ is the orthogonal complement of $\vn$ in $\R^3$, we can expand $\vn_u = a_{11}\vx_u + a_{21}\vx_v$ and $\vn_v = a_{12}\vx_u + a_{22}\vx_v$, whence $\vn_u \times \vn_v = (a_{11}a_{22} - a_{21}a_{12})(\vx_u \times \vx_v)$ is a scalar multiple of $\vx_u \times \vx_v$ and therefore of $\vn$.
+\end{proof}
+
+Geometrically, $(\vx_u\,\Delta u, \vx_v\,\Delta v)$ maps to first order onto $(\vn_u\,\Delta u, \vn_v\,\Delta v)$ in $T_{\vn(p)}S^2$, so $\vn$ preserves or reverses orientation near $p$ according to the sign of $(\vn_u \times \vn_v) \cdot \vn$.
+
+\begin{proposition}\label{prop:gauss-map-area}
+On any regular patch $\vx \colon U \to \R^3$ with unit normal $\vn$, the limit in \cref{def:gaussian-curvature} exists at every point and satisfies
+\begin{equation}\label{eq:s3-gauss-cross}
+  \vn_u \times \vn_v = K\,(\vx_u \times \vx_v),
+  \qquad\text{that is,}\qquad
+  K = \frac{(\vn_u \times \vn_v) \cdot \vn}{\abs{\vx_u \times \vx_v}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:s3-normal-partials-tangent}, $\vn_u \times \vn_v = \bigl((\vn_u \times \vn_v) \cdot \vn\bigr)\vn$, so $\abs{\vn_u \times \vn_v} = \abs{(\vn_u \times \vn_v) \cdot \vn}$.
+Restrict to a neighborhood $U_0 \subset U$ of $(u_0, v_0)$ on which $\vx$ is injective.
+For any compact smooth domain $\Omega \subset U_0$ of planar area $\abs{\Omega} > 0$ containing $(u_0, v_0)$, the region $R = \vx(\Omega)$ has $\operatorname{Area}(R) = \iint_\Omega \abs{\vx_u \times \vx_v}\,du\,dv$.
+
+If $(\vn_u \times \vn_v) \cdot \vn \neq 0$ at $(u_0, v_0)$, then by continuity $(\vn_u \times \vn_v) \cdot \vn$ keeps a constant nonzero sign $\sigma \in \set{\pm 1}$ near $(u_0, v_0)$.
+In particular $\vn_u \times \vn_v \neq \mathbf{0}$ there, so $\vn \colon U_0 \to \R^3$ is itself a regular patch (\cref{def:regular-patch}) with image in $S^2$; shrinking $U_0$ so that $\vn$ is injective on $U_0$, the surface area formula of \cref{sec:surfaces} gives $\operatorname{Area}\bigl(\vn(R)\bigr) = \iint_\Omega \abs{\vn_u \times \vn_v}\,du\,dv$.
+The signed area of $\vn(R)$ is then $\sigma\iint_\Omega \abs{\vn_u \times \vn_v}\,du\,dv = \iint_\Omega (\vn_u \times \vn_v) \cdot \vn\,du\,dv$, so
+\[
+  \frac{\text{signed area of }\vn(R)}{\operatorname{Area}(R)}
+  = \frac{\frac{1}{\abs{\Omega}}\iint_\Omega (\vn_u \times \vn_v) \cdot \vn\,du\,dv}{\frac{1}{\abs{\Omega}}\iint_\Omega \abs{\vx_u \times \vx_v}\,du\,dv}
+  \;\longrightarrow\;
+  \frac{(\vn_u \times \vn_v) \cdot \vn}{\abs{\vx_u \times \vx_v}}\bigg|_{(u_0, v_0)}
+\]
+as $\operatorname{diam}(\Omega) \to 0$ by continuity of the integrands.
+If instead $(\vn_u \times \vn_v) \cdot \vn = 0$ at $(u_0, v_0)$, subdividing $\Omega$ into fine subregions bounds the multiplicity-counted spherical area swept out by $\vn$ (overlaps or collapses only reducing the net signed area) by the integral of its tangent-parallelogram area element:
+\[
+  \abs{\text{signed area of }\vn(R)}
+  \le \iint_\Omega \abs{\vn_u \times \vn_v}\,du\,dv
+  = \iint_\Omega \abs{(\vn_u \times \vn_v) \cdot \vn}\,du\,dv.
+\]
+Dividing by $\operatorname{Area}(R)$ and inserting $1/\abs{\Omega}$ in numerator and denominator sends this upper bound to $0/\abs{\vx_u \times \vx_v}\big|_{(u_0, v_0)} = 0$ as $\operatorname{diam}(\Omega) \to 0$.
+Multiplying the resulting formula for $K$ by $\vx_u \times \vx_v = \abs{\vx_u \times \vx_v}\vn$ yields $\vn_u \times \vn_v = K\,(\vx_u \times \vx_v)$.
+\end{proof}
+
+Integrating \cref{eq:s3-gauss-cross} against $dA = \abs{\vx_u \times \vx_v}\,du\,dv$ over a region $R = \vx(\Omega)$ gives $\iint_R K\,dA = \iint_\Omega (\vn_u \times \vn_v) \cdot \vn\,du\,dv$, which equals the signed area of $\vn(R)$ whenever $\vn$ is injective on $R$ with constant orientation sign.
+Note also that $K$ is independent of the parametrization, even when $\det J < 0$ flips $\vn$ to $-\vn$: with $\epsilon = \det J/\abs{\det J} = \pm 1$, the chain rule gives $\tilde{\vn}_{\tilde{u}} \times \tilde{\vn}_{\tilde{v}} = \epsilon^2(\det J)(\vn_u \times \vn_v) = K(\tilde{\vx}_{\tilde{u}} \times \tilde{\vx}_{\tilde{v}})$ (see also \cref{sec:shape-operator}).
+Finally, whenever $\mathbf{m}$ is a smooth vector field pointing in the same direction as $\vn$---that is, $\vx_u \times \vx_v = c\,\mathbf{m}$ with $c > 0$ (such as $\mathbf{m} = \vx_u \times \vx_v$ with $c = 1$)---setting $W = \abs{\mathbf{m}} > 0$ gives $\vn = W^{-1}\mathbf{m}$; expanding $\vn_u \times \vn_v = \bigl(W^{-1}\mathbf{m}_u + {(W^{-1})}_u\mathbf{m}\bigr) \times \bigl(W^{-1}\mathbf{m}_v + {(W^{-1})}_v\mathbf{m}\bigr)$ and dotting with $\vn = W^{-1}\mathbf{m}$ kills every term containing $\mathbf{m}$ as a cross-product factor, avoiding differentiating the square root $W$:
+\begin{equation}\label{eq:s3-unnormalized-normal}
+  (\vn_u \times \vn_v) \cdot \vn = \frac{(\mathbf{m}_u \times \mathbf{m}_v) \cdot \mathbf{m}}{\abs{\mathbf{m}}^3},
+  \qquad
+  K = \frac{(\mathbf{m}_u \times \mathbf{m}_v) \cdot \mathbf{m}}{\abs{\mathbf{m}}^3\,\abs{\vx_u \times \vx_v}}.
+\end{equation}
+
+\subsection{Examples and a Puzzle}
+
+\begin{example}[Plane, sphere, cylinder, and saddle]\label{exa:s3-four-surfaces}
+Applying \cref{prop:gauss-map-area} to four basic surfaces reveals how $K$ detects two-dimensional bending:
+\begin{enumerate}[label={(\alph*)}]
+  \item \emph{Plane ($K = 0$).}
+    The normal $\vn$ is constant, so $\vn_u = \vn_v = \mathbf{0}$ and $K = 0$.
+  \item \emph{Sphere of radius $r > 0$ ($K = 1/r^2$).}
+    On the longitude-latitude patch from \cref{sec:surfaces}, $\vn = \vx/r$ (the identity map when $r = 1$).
+    Hence $\vn_u \times \vn_v = (\vx_u/r) \times (\vx_v/r) = \frac{1}{r^2}(\vx_u \times \vx_v)$, giving $K = 1/r^2 > 0$.
+  \item \emph{Cylinder ($K = 0$).}
+    On $\vx(u,v) = (r\cos u, r\sin u, v)$, the outward normal $\vn = (\cos u, \sin u, 0)$ lands on the equator of $S^2$, a great circle of zero area (\cref{fig:s3-cylinder-gauss-map}).
+    Since $\vn_v = \mathbf{0}$, we have $\vn_u \times \vn_v = \mathbf{0}$ and $K = 0$, even though the cylinder is visibly curved in $\R^3$.
+  \item \emph{Saddle $z = xy$ ($K = -1/{(1 + x^2 + y^2)}^2$).}
+    For $\vx(x,y) = (x, y, xy)$, the upward normal vector $\mathbf{m} = \vx_x \times \vx_y = (-y, -x, 1)$ has length $\abs{\mathbf{m}} = \sqrt{1 + x^2 + y^2}$, and $\mathbf{m}_x = (0, -1, 0)$, $\mathbf{m}_y = (-1, 0, 0)$ give $\mathbf{m}_x \times \mathbf{m}_y = (0, 0, -1)$ and $(\mathbf{m}_x \times \mathbf{m}_y) \cdot \mathbf{m} = -1$.
+    By \cref{eq:s3-unnormalized-normal}, $(\vn_x \times \vn_y) \cdot \vn = -{(1 + x^2 + y^2)}^{-3/2} < 0$ (confirming orientation reversal everywhere) and $K = -1/{(1 + x^2 + y^2)}^2$.
+\end{enumerate}
+\end{example}
+
+\figureplaceholder{fig:s3-cylinder-gauss-map}{The Gauss map of a circular cylinder collapses every vertical ruling onto a point of the equator on $S^2$, giving $\vn(R)$ zero area and $K = 0$.}{Left: cylinder of radius $r$ with shaded patch $R$ and outward normals $\vn$ parallel along vertical rulings and fanning around horizontal circles. Right: unit sphere $S^2$ showing $R$ collapsing onto a one-dimensional equatorial arc (blue) of zero area. Tool: tikz-3dplot.}
+
+\paragraph{A puzzle.}
+Look again at \cref{exa:s3-four-surfaces}: we defined $K$ extrinsically using the ambient normal $\vn \in S^2$, yet the plane and the cylinder---which are locally isometric (\cref{sec:surfaces})---both have $K = 0$, whereas the sphere has $K = 1/r^2 \neq 0$.
+Coincidence, or must \emph{every} pair of isometric surfaces share the same $K$---making $K$ secretly intrinsic (\cref{def:intrinsic})?
+
+\begin{remark}[Historical note]
+Article~1 of Gauss's \emph{Disquisitiones} \parencite{gauss1828} opens with the auxiliary unit sphere whose points represent directions in space, a device inspired by the astronomer's celestial sphere.
+In the translation of Morehead and Hiltebeitel \parencite{gauss1902translation}: ``Investigations, in which the directions of various straight lines in space are to be considered, attain a high degree of clearness and simplicity if we employ, as an auxiliary, a sphere of unit radius\dots.''
+Gauss called the spherical image area of a region its \emph{curvatura integra} (total curvature) and $K$ the \emph{mensura curvaturae} (measure of curvature).
+\end{remark}
+
+To see how $K$ reflects bending along individual tangent directions---and why rolling paper changes some curvatures but not $K$---we study the linear map $S = -d\vn$ in \cref{sec:shape-operator}.
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:s3-graph-curvature}
+For the graph $\vx(x,y) = \bigl(x, y, f(x,y)\bigr)$ of a smooth function $f \colon U \to \R$, use \cref{prop:gauss-map-area} (and \cref{eq:s3-unnormalized-normal}) to prove that
+\[
+  K(x,y) = \frac{f_{xx}f_{yy} - f_{xy}^2}{{(1 + f_x^2 + f_y^2)}^2}.
+\]
+\end{exercise}
+
+\begin{exercise}\label{ex:s3-ellipsoid}
+Parametrize the ellipsoid $x^2/a^2 + y^2/b^2 + z^2/c^2 = 1$ ($a, b, c > 0$) by $\vx(u,v) = (a\cos v\cos u, b\cos v\sin u, c\sin v)$ for $\abs{v} < \pi/2$.
+Show that $\vx_u \times \vx_v = abc\cos v\,(x/a^2, y/b^2, z/c^2)$ and use \cref{prop:gauss-map-area,eq:s3-unnormalized-normal} to deduce that $K = {\bigl(abc\,(x^2/a^4 + y^2/b^4 + z^2/c^4)\bigr)}^{-2}$, checking the case $a = b = c = r$.
+\end{exercise}
+
+\begin{exercise}\label{ex:s3-sphere-total-curvature}
+Show that the total curvature $\iint_{S_r^2} K\,dA$ of a sphere $S_r^2$ of radius $r > 0$ equals $4\pi$ for every $r$, both by integrating $K = 1/r^2$ and by finding the Gauss-map image of $S_r^2$.
+\end{exercise}
+
+\begin{exercise}\label{ex:s3-monkey-saddle}
+Compute $K(x,y)$ for the \emph{monkey saddle} $z = x^3 - 3xy^2$, find its sign at $(0,0)$ and away from $(0,0)$, and show that $\vn(-x, -y) = \vn(x,y)$ so $\vn$ is not locally injective near $(0,0)$.
+\end{exercise}
+
+\begin{exercise}\label{ex:s3-surface-of-revolution}
+For the surface of revolution $\vx(u,v) = \bigl(\rho(v)\cos u, \rho(v)\sin u, z(v)\bigr)$ with $\rho > 0$ and $\rho'^2 + z'^2 > 0$, use \cref{prop:gauss-map-area,eq:s3-unnormalized-normal} to prove that $K(v) = z'(\rho'z'' - \rho''z')/\bigl(\rho{(\rho'^2 + z'^2)}^2\bigr)$, and show that this simplifies to $K(v) = -\rho''(v)/\rho(v)$ whenever $\rho'^2 + z'^2 = 1$.
+\end{exercise}

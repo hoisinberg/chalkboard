@@ -1,2 +1,18 @@
 % Owner: writer d. Hints and answers for the exercises in §6.
 \subsection{Gauss Formulas and Christoffel Symbols}
+
+\paragraph{\Cref{ex:s6-efg-formulas}.}
+For $(i, j) = (1, 2)$, $c_{121} = \frac{1}{2}E_v$ and $c_{122} = \frac{1}{2}G_u$; for $(i, j) = (2, 2)$, $c_{221} = F_v - \frac{1}{2}G_u$ and $c_{222} = \frac{1}{2}G_v$.
+Multiplying $(c_{ij1}, c_{ij2})$ by $(g^{kl}) = \frac{1}{EG - F^2}\begin{psmallmatrix} G & -F \\ -F & E \end{psmallmatrix}$ yields \cref{eq:s6-christoffel-efg}, and setting $F = F_u = F_v = 0$ cancels $G$ or $E$ against $2EG$ to give \cref{eq:christoffel-orthogonal}.
+
+\paragraph{\Cref{ex:s6-polar}.}
+Since $E = 1$, $F = 0$, $G = \rho^2$ has only $G_\rho = 2\rho \neq 0$, \cref{eq:christoffel-orthogonal} gives $\Gamma^1_{22} = -\rho$, $\Gamma^2_{12} = \Gamma^2_{21} = 1/\rho$, and all other $\Gamma^k_{ij} = 0$.
+Directly, $\vx_{\rho\rho} = \mathbf{0}$, $\vx_{\rho\theta} = (1/\rho)\vx_\theta$, and $\vx_{\theta\theta} = -\rho\,\vx_\rho$ give the same coefficients with $h_{ij} = 0$.
+
+\paragraph{\Cref{ex:s6-sphere-revolution}.}
+(a) $E = r^2\cos^2 v$, $F = 0$, $G = r^2$ gives $\Gamma^2_{11} = \sin v\cos v$, $\Gamma^1_{12} = \Gamma^1_{21} = -\tan v$, and all other $\Gamma^k_{ij} = 0$.
+(b) $E = \rho^2$, $F = 0$, $G = \rho'^2 + z'^2$ gives $\Gamma^2_{11} = -\rho\rho'/(\rho'^2 + z'^2)$, $\Gamma^1_{12} = \Gamma^1_{21} = \rho'/\rho$, $\Gamma^2_{22} = (\rho'\rho'' + z'z'')/(\rho'^2 + z'^2)$, and $\Gamma^1_{11} = \Gamma^2_{12} = \Gamma^1_{22} = 0$; when $\rho'^2 + z'^2 = 1$, $\Gamma^2_{11} = -\rho\rho'$, $\Gamma^1_{12} = \rho'/\rho$, and $\Gamma^2_{22} = 0$.
+
+\paragraph{\Cref{ex:s6-catenoid-helicoid}.}
+(a) From their shared metric $E = G = \cosh^2 v$ and $F = 0$ (\cref{eq:catenoid-helicoid-metric}), both surfaces have $\Gamma^2_{11} = -\tanh v$, $\Gamma^1_{12} = \Gamma^1_{21} = \tanh v$, $\Gamma^2_{22} = \tanh v$, and $\Gamma^1_{11} = \Gamma^2_{12} = \Gamma^1_{22} = 0$.
+(b) Using the unit normals $\vn = (\operatorname{sech} v\cos u, \operatorname{sech} v\sin u, -\tanh v)$ on the catenoid and $\tilde{\vn} = \operatorname{sech} v\,(-\sin u, \cos u, -\sinh v)$ on the helicoid, one checks that $\vx_{uu} = -\tanh v\,\vx_v - \vn$, $\vx_{uv} = \tanh v\,\vx_u$, and $\vx_{vv} = \tanh v\,\vx_v + \vn$, whereas $\tilde{\vx}_{uu} = -\tanh v\,\tilde{\vx}_v$, $\tilde{\vx}_{uv} = \tanh v\,\tilde{\vx}_u + \tilde{\vn}$, and $\tilde{\vx}_{vv} = \tanh v\,\tilde{\vx}_v$; thus $(h_{ij}) = \begin{psmallmatrix} -1 & 0 \\ 0 & 1 \end{psmallmatrix}$ and $(\tilde{h}_{ij}) = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$.
