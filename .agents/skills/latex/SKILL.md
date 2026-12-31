@@ -39,7 +39,7 @@ TEXINPUTS="./styles//:" pdflatex -interaction=nonstopmode -halt-on-error -file-l
 
 ## Starter Template for a New Proof
 
-Place new `.tex` documents directly in the top-level directory using this minimal template:
+Use this minimal template for new `.tex` documents:
 
 ```latex
 \documentclass[11pt]{article}
