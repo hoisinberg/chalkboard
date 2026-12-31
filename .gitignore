@@ -1,0 +1,82 @@
+# Core LaTeX intermediate files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Build tools (latexmk, rubber, arara, etc.)
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+*.dvi
+*.xdv
+*.ps
+
+# Bibliography (BibTeX / biblatex / biber)
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Index, glossary, and nomenclature
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.ist
+*.nlo
+*.nls
+*.xdy
+
+# Beamer
+*.nav
+*.pre
+*.snm
+*.vrb
+
+# Minted, Pygments, and code listings
+_minted*/
+*.pyg
+*.pytxcode
+pythontex-files-*/
+
+# TikZ / PGF externalization and gnuplot
+*.dpth
+*.md5
+*.auxlock
+*.gnuplot
+*.table
+
+# Misc packages (todonotes, hyperref, amsthm, etc.)
+*.tdo
+*.thm
+*.loa
+*.loe
+*.lol
+*.mw
+*.spl
+*.sta
+*.upa
+*.upb
+
+# Compiled PDFs (uncomment if you don't want to track any PDFs)
+# *.pdf
