@@ -29,10 +29,16 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{exercise}{Exercise}[section]
 
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{note}[theorem]{Note}
+
+% Names for environments that cleveref doesn't know by default
+\crefname{exercise}{Exercise}{Exercises}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{assumption}{Assumption}{Assumptions}
 
 % Number sets and common spaces
 \newcommand{\N}{\mathbb{N}}
