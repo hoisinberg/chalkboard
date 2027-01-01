@@ -139,10 +139,10 @@ Run all commands from `chalkboard/` (the repository root), so `.latexmkrc` appli
 
 ```bash
 cd /home/hoisinberg/workspace/chalkboard
-latexmk -cd -outdir=build/<pair> -usepretex='\def\onlysections{<section files>,hints-<NN>,...}' theorema_egregium/theorema_egregium.tex
+latexmk -cd -auxdir=build/<pair> -outdir=build/<pair> -usepretex='\def\onlysections{<section files>,hints-<NN>,...}' theorema_egregium/theorema_egregium.tex
 ```
 
-For example, pair b uses `-outdir=build/b` and `\def\onlysections{02-surfaces,03-gauss-map,hints-02,hints-03}`.
+For example, pair b uses `-auxdir=build/b -outdir=build/b` and `\def\onlysections{02-surfaces,03-gauss-map,hints-02,hints-03}`.
 The PDF and log land in `theorema_egregium/build/<pair>/`.
 
 Check the log:
