@@ -10,7 +10,7 @@ Let us now put this intrinsic formula to work on our gallery of surfaces from \c
 A two-dimensional inhabitant who measures only $E$, $F$, and $G$---with no access to $\R^3$ or $\vn$---recovers every extrinsic curvature we found earlier and resolves the bending puzzles from \cref{sec:intro}.
 
 \begin{example}[Sphere]\label{exm:s8-sphere}
-In longitude-latitude coordinates $(u,v) \in (0, 2\pi) \times (-\pi/2, \pi/2)$ (with latitude $v$ often denoted $\varphi$), the sphere of radius $r > 0$ is $\vx(u,v) = r(\cos v\cos u, \cos v\sin u, \sin v)$ (\cref{sec:surfaces}), which has
+In longitude-latitude coordinates $(u,v) \in (-\pi, \pi) \times (-\pi/2, \pi/2)$ (with latitude $v$ often denoted $\varphi$), the sphere of radius $r > 0$ is $\vx(u,v) = r(\cos v\cos u, \cos v\sin u, \sin v)$ (\cref{sec:surfaces}), which has
 \[
   E = r^2\cos^2 v, \qquad F = 0, \qquad G = r^2, \qquad \sqrt{EG} = r^2\cos v
 \]
@@ -59,7 +59,12 @@ Since $\sqrt{EG} = \cosh^2 v$, $G_u = 0$, and $E_v/\sqrt{EG} = (2\cosh v\sinh v)
   K = -\frac{1}{2\cosh^2 v}\left(\frac{2}{\cosh^2 v} + 0\right) = -\frac{1}{\cosh^4 v}.
 \]
 How does this square with \cref{sec:gauss-map}?
-At each $(u,v)$, their unit normals $\vn_{\mathrm{cat}} = (\cos u, \sin u, -\sinh v)/\cosh v$ and $\vn_{\mathrm{hel}} = (-\sin u, \cos u, -\sinh v)/\cosh v$ differ by a $+90^\circ$ rotation about the $z$-axis on $S^2$, so corresponding small parameter regions sweep out congruent spherical images of equal signed area.
+At each $(u,v)$, their unit normals
+\[
+  \vn_{\mathrm{cat}} = \frac{(\cos u, \sin u, -\sinh v)}{\cosh v}, \qquad
+  \vn_{\mathrm{hel}} = \frac{(-\sin u, \cos u, -\sinh v)}{\cosh v}
+\]
+differ by a $+90^\circ$ rotation about the $z$-axis on $S^2$, so corresponding small parameter regions sweep out congruent spherical images of equal signed area.
 Globally, as $u$ increases, the catenoid closes with period $2\pi$ while the helicoid climbs forever, and their second fundamental forms $\II_{\mathrm{cat}} = -du^2 + dv^2$ and $\II_{\mathrm{hel}} = 2\,du\,dv$ look totally unalike; yet both have $LN - M^2 = -1$, giving the same signed area ratio $-1/\cosh^4 v$ (\cref{prop:gauss-map-area,eq:K-LMN}).
 
 \figureplaceholder{fig:s8-catenoid-helicoid-deformation}{Isometric bending of a cut catenoid ($\alpha = 0$) into one turn of a helicoid ($\alpha = \pi/2$).}{Four side-by-side pgfplots 3D surface plots from a fixed viewpoint for $\alpha = 0, \pi/6, \pi/3, \pi/2$ showing $\vx_\alpha(u,v)$ on $(-\pi,\pi) \times [-1.5,1.5]$, with blue $u$-curves and orange $v$-curves illustrating circular parallels and catenary meridians untwisting into helices and straight rulings while grid lengths and right angles remain invariant.}
@@ -102,8 +107,9 @@ Compute all six Christoffel symbols $\Gamma^k_{ij}$ directly from $E$, $F$, and 
 For a smooth surface of revolution $\vx(u,v) = (\rho(v)\cos u, \rho(v)\sin u, z(v))$ with $\rho(v) > 0$ and $G(v) = \rho'(v)^2 + z'(v)^2 > 0$ on an open interval, use \cref{cor:orthogonal} to prove that
 \[
   K = -\frac{1}{\rho\sqrt{G}}\frac{d}{dv}\!\left(\frac{\rho'}{\sqrt{G}}\right)
-    = \frac{z'(\rho' z'' - \rho'' z')}{\rho\bigl(\rho'^2 + z'^2\bigr)^2}.
+    = \frac{z'(\rho' z'' - \rho'' z')}{\rho\bigl(\rho'^2 + z'^2\bigr)^2},
 \]
+matching the extrinsic formula from the exercises in \cref{sec:gauss-map,sec:shape-operator}.
 Deduce that $K = -\rho''(v)/\rho(v)$ when the profile curve has unit speed ($\rho'^2 + z'^2 = 1$), and verify $K = 1/r^2$ for $\rho(v) = r\cos(v/r)$, $z(v) = r\sin(v/r)$ with $r > 0$ and $v \in (-\pi r/2, \pi r/2)$.
 \end{exercise}
 

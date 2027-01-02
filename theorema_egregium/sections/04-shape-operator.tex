@@ -5,11 +5,11 @@ In \cref{sec:gauss-map}, we defined Gaussian curvature $K(p)$ as a single number
 That area viewpoint already raised a puzzle: a circular cylinder curves visibly in $\R^3$, yet its Gauss map collapses onto a great circle of zero area, giving $K = 0$---just like the flat plane to which the cylinder is locally isometric (\cref{sec:surfaces}).
 To understand what $K$ measures direction by direction, we now linearize the Gauss map and ask how $\vn$ tilts along individual tangent vectors.
 
-\subsection{The shape operator and the second fundamental form}
+\subsection{The Shape Operator and the Second Fundamental Form}
 
 Let $\vx \colon U \to \R^3$ be a smooth regular surface patch (\cref{def:regular-patch}) with unit normal $\vn = (\vx_u \times \vx_v)/\abs{\vx_u \times \vx_v}$, and fix $p = \vx(u_0, v_0)$ with tangent plane $T_p = \Span\set{\vx_u(u_0, v_0), \vx_v(u_0, v_0)}$.
 Any tangent vector $w = a\vx_u + b\vx_v \in T_p$ is the initial velocity $w = \gamma'(0)$ of a surface curve $\gamma(t) = \vx(u(t), v(t))$ with $(u(0), v(0)) = (u_0, v_0)$ and $(u'(0), v'(0)) = (a, b)$.
-Along $\gamma$, the chain rule gives $\dv{}{t}\big|_{t=0}\vn(u(t), v(t)) = a\vn_u(u_0, v_0) + b\vn_v(u_0, v_0)$.
+Along $\gamma$, the chain rule gives $\frac{d}{dt}\big|_{t=0}\vn(u(t), v(t)) = a\vn_u(u_0, v_0) + b\vn_v(u_0, v_0)$.
 This vector depends only on $w$ (not on the choice of $\gamma$) and is linear in $(a, b)$, defining the differential $d\vn_p(w) = a\vn_u + b\vn_v$.
 Moreover, differentiating $\vn \cdot \vn = 1$ gives $\vn_u \cdot \vn = \vn_v \cdot \vn = 0$ (\cref{sec:gauss-map}), so $\vn_u, \vn_v \in {\vn(p)}^\perp = T_p$ and $d\vn_p$ maps $T_p$ into $T_p$.
 
@@ -99,7 +99,7 @@ Comparing with $\vn_u \times \vn_v = K(\vx_u \times \vx_v)$ (\cref{prop:gauss-ma
 Look at \cref{eq:K-LMN}: the denominator $EG - F^2$ belongs to $\I$, so our two-dimensional inhabitant can measure it, whereas the numerator $LN - M^2$ comes from normal accelerations off the surface into $\R^3$.
 On the surface of things, $K$ looks thoroughly extrinsic.
 
-\subsection{Normal curvature, principal curvatures, and Euler's formula}
+\subsection{Normal Curvature, Principal Curvatures, and Euler's Formula}
 
 To see what $\II(w, w)$ measures along a unit tangent direction $w \in T_p$, we slice the surface by planes and track the acceleration of curves passing through $p$.
 
@@ -155,7 +155,7 @@ By linearity of $S_p$ and orthonormality of $(e_1, e_2)$, $S_p(w) = \kappa_1(\co
 Since $\cos^2\theta, \sin^2\theta \ge 0$ and $\cos^2\theta + \sin^2\theta = 1$, $\kappa_n(\theta)$ is a convex combination of $\kappa_1$ and $\kappa_2$, bounded between $\min(\kappa_1, \kappa_2)$ and $\max(\kappa_1, \kappa_2)$ and attaining $\kappa_1$ at $w = \pm e_1$ and $\kappa_2$ at $w = \pm e_2$.
 \end{proof}
 
-\subsection{Mean curvature, orientation, and the torus}
+\subsection{Mean Curvature, Orientation, and the Torus}
 
 In an orthonormal eigenbasis $(e_1, e_2)$, $S_p$ has matrix $\diag(\kappa_1, \kappa_2)$.
 Basis-invariance of determinant and trace therefore expresses Gaussian curvature as $K = \det S_p = \kappa_1 \kappa_2$ and pairs it with a second invariant: half the trace.

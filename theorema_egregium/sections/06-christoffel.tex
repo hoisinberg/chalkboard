@@ -21,7 +21,7 @@ If $c^1 \vx_1 + c^2 \vx_2 + c^3 \vn = \mathbf{0}$ for scalars $c^1, c^2, c^3 \in
 Three linearly independent vectors in $\R^3$ form a basis of $\R^3$.
 \end{proof}
 
-\figureplaceholder{fig:s6-moving-frame}{The moving frame $(\vx_1, \vx_2, \vn)$ transported along a coordinate curve on a regular surface patch.}{A 3D diagram in \texttt{tikz-3dplot} (adapting the surface-patch diagram from \cref{sec:surfaces}): a curved surface patch with a grid of $u^1$- and $u^2$-coordinate curves, one highlighted $u^1$-curve in dark blue, and the triad $(\vx_1, \vx_2, \vn)$ drawn at two nearby points along that curve---tangent vectors $\vx_1$ (blue) and $\vx_2$ (teal) in small shaded tangent planes, and unit normal $\vn$ (crimson) perpendicular to each plane.}
+\figureplaceholder{fig:s6-moving-frame}{The moving frame $(\vx_1, \vx_2, \vn)$ transported along a coordinate curve on a regular surface patch.}{A 3D diagram in \texttt{tikz-3dplot} (adapting the surface-patch diagram from \cref{sec:surfaces}): a curved surface patch with a grid of $u^1$- (blue) and $u^2$-coordinate (orange) curves, one highlighted $u^1$-curve in dark blue, and the triad $(\vx_1, \vx_2, \vn)$ drawn at two nearby points along that curve---tangent vectors $\vx_1$ (blue) and $\vx_2$ (orange) in small translucent tangent planes, and unit normal $\vn$ (green) perpendicular to each plane.}
 
 Because $(\vx_1, \vx_2, \vn)$ is a basis of $\R^3$ at every point of $U$, each second partial derivative $\vx_{ij} = \partial_j \vx_i$ ($i, j \in \set{1, 2}$) resolves uniquely into a tangential part plus a normal part: $\vx_{ij} = \Gamma^k_{ij} \vx_k + c_{ij} \vn$, where $\Gamma^k_{ij} \vx_k = \Gamma^1_{ij} \vx_1 + \Gamma^2_{ij} \vx_2$.
 Dotting both sides with $\vn$ and using $\vx_k \cdot \vn = 0$ and $\vn \cdot \vn = 1$ identifies the normal coefficient as $c_{ij} = \vx_{ij} \cdot \vn = h_{ij}$ (\cref{def:second-fundamental-form}, \cref{tab:dictionary}).
@@ -40,7 +40,7 @@ Since $\vx$ is smooth, $\vx_{12} = \vx_{21}$ (and $h_{12} = h_{21}$), so linear 
 \end{equation}
 Thus the eight symbols reduce to six functions: $\Gamma^1_{11}$, $\Gamma^2_{11}$, $\Gamma^1_{12} = \Gamma^1_{21}$, $\Gamma^2_{12} = \Gamma^2_{21}$, $\Gamma^1_{22}$, and $\Gamma^2_{22}$.
 
-To close our differentiation rules for the moving frame, we also express the normal derivatives $\vn_i = \partial_i \vn$ in $(\vx_1, \vx_2, \vn)$, translating the shape-operator relation $S(\vx_i) = -\vn_i$ (\cref{def:shape-operator}, \cref{prop:weingarten-matrix}) into index notation.
+To close our differentiation rules for the moving frame, we record the index-notation form $S(\vx_i) = -\vn_i = h_i{}^k \vx_k$ of the shape operator from \cref{sec:index-notation} (\cref{def:shape-operator}, \cref{prop:weingarten-matrix}, \cref{tab:dictionary}) as a formula for the normal derivatives $\vn_i = \partial_i \vn$ in $(\vx_1, \vx_2, \vn)$.
 
 \begin{proposition}[Weingarten equations]\label{prop:s6-weingarten}
 On any smooth regular surface patch $\vx\colon U \to \R^3$, the partial derivatives of the unit normal satisfy
@@ -51,9 +51,8 @@ where $h_i{}^k = g^{kl} h_{li}$.
 \end{proposition}
 
 \begin{proof}
-Differentiating $\vn \cdot \vn = 1$ gives $2\,\vn_i \cdot \vn = 0$, so $\vn_i$ is tangent to the surface: $\vn_i = a_i{}^m \vx_m$ for unique scalars $a_i{}^1, a_i{}^2$.
-Dotting with $\vx_l$ yields $\vn_i \cdot \vx_l = a_i{}^m g_{ml}$, whereas differentiating $\vn \cdot \vx_l = 0$ with respect to $u^i$ gives $\vn_i \cdot \vx_l = -\vx_{li} \cdot \vn = -h_{li}$.
-Multiplying $a_i{}^m g_{ml} = -h_{li}$ by $g^{kl}$, summing over $l$, and using $g_{ml} g^{kl} = \delta^k_m$ yields $a_i{}^k = -g^{kl} h_{li} = -h_i{}^k$, proving \cref{eq:weingarten-equations}.
+Since $\vn \cdot \vn = 1$ gives $\vn_i \cdot \vn = 0$, each $\vn_i$ lies in the tangent plane $\Span\set{\vx_1, \vx_2}$ and satisfies $\vn_i \cdot \vx_l = -h_{li}$ (\cref{def:second-fundamental-form}, \cref{tab:dictionary}).
+Applying coordinate extraction via $g^{kl}$ from \cref{sec:index-notation} immediately gives the $k$th basis coefficient of $\vn_i$ as $g^{kl}(\vn_i \cdot \vx_l) = -g^{kl} h_{li} = -h_i{}^k$, yielding \cref{eq:weingarten-equations}.
 \end{proof}
 
 Together, \cref{eq:gauss-formulas,eq:weingarten-equations} express every first derivative of the moving frame $(\vx_1, \vx_2, \vn)$ linearly back in terms of $(\vx_1, \vx_2, \vn)$ itself.

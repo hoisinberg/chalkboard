@@ -21,6 +21,7 @@ Because $\vx(V)$ lies on a sphere $\abs{\vx - \mathbf{c}} = r$, differentiating 
 Then $1/r^2 = 0$, a contradiction.
 \end{proof}
 
+Allowing a uniform map scale $c > 0$ does not help either: scaling all spherical lengths by $c$ amounts to mapping a sphere of radius $cr$, which still has $K = 1/(cr)^2 \neq 0$.
 Forced to give up true distances, practical maps of the unit sphere ($\I = \cos^2 v\,du^2 + dv^2$ in longitude-latitude $(u,v) \in (-\pi,\pi) \times (-\pi/2,\pi/2)$) choose one property to preserve in planar coordinates $(x,y)$ (\cref{fig:s9-map-projections}):
 \begin{itemize}
   \item \textbf{Mercator (conformal: preserves angles).}
@@ -42,7 +43,7 @@ No flat map can do all three; indeed, none is even both conformal and area-prese
 \paragraph{A glimpse of Gauss--Bonnet.}
 Beyond differentiating $E, F, G$, our surface inhabitant can detect curvature with three taut strings and a protractor.
 Let a \emph{geodesic} be a locally shortest path on the surface (whose acceleration in $\R^3$, when parametrized by arc length or at constant speed, is purely normal to the surface).
-In the 1827 \emph{Disquisitiones} \parencite{gauss1828,gauss1902translation}, Gauss proved that for any simply connected \emph{geodesic triangle} $\Delta$ (a disk-like region bounded by three geodesic arcs) with interior angles $\alpha, \beta, \gamma$ (stated here without proof; see do~Carmo~\parencite{docarmo2016} or Pressley~\parencite{pressley2010}),
+In the \emph{Disquisitiones} \parencite{gauss1828,gauss1902translation}, Gauss proved that for any simply connected \emph{geodesic triangle} $\Delta$ (a disk-like region bounded by three geodesic arcs) with interior angles $\alpha, \beta, \gamma$ (stated here without proof; see do~Carmo~\parencite{docarmo2016} or Pressley~\parencite{pressley2010}),
 \begin{equation}\label{eq:s9-gauss-bonnet-triangle}
   \alpha + \beta + \gamma = \pi + \iint_{\Delta} K\,dA.
 \end{equation}

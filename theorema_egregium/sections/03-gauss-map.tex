@@ -94,7 +94,7 @@ Multiplying the resulting formula for $K$ by $\vx_u \times \vx_v = \abs{\vx_u \t
 \end{proof}
 
 Integrating \cref{eq:s3-gauss-cross} against $dA = \abs{\vx_u \times \vx_v}\,du\,dv$ over a region $R = \vx(\Omega)$ gives $\iint_R K\,dA = \iint_\Omega (\vn_u \times \vn_v) \cdot \vn\,du\,dv$, which equals the signed area of $\vn(R)$ whenever $\vn$ is injective on $R$ with constant orientation sign.
-Note also that $K$ is independent of the parametrization, even when $\det J < 0$ flips $\vn$ to $-\vn$: with $\epsilon = \det J/\abs{\det J} = \pm 1$, the chain rule gives $\tilde{\vn}_{\tilde{u}} \times \tilde{\vn}_{\tilde{v}} = \epsilon^2(\det J)(\vn_u \times \vn_v) = K(\tilde{\vx}_{\tilde{u}} \times \tilde{\vx}_{\tilde{v}})$ (see also \cref{sec:shape-operator}).
+Note also that $K$ is independent of the parametrization, even when $\det J < 0$ flips $\vn$ to $-\vn$: with $\epsilon = \det J/\abs{\det J} = \pm 1$, the chain rule gives $\tilde{\vn}_{\tilde{u}} \times \tilde{\vn}_{\tilde{v}} = \epsilon^2(\det J)(\vn_u \times \vn_v) = K(\tilde{\vx}_{\tilde{u}} \times \tilde{\vx}_{\tilde{v}})$ (see also \cref{rem:orientation}).
 Finally, whenever $\mathbf{m}$ is a smooth vector field pointing in the same direction as $\vn$---that is, $\vx_u \times \vx_v = c\,\mathbf{m}$ with $c > 0$ (such as $\mathbf{m} = \vx_u \times \vx_v$ with $c = 1$)---setting $W = \abs{\mathbf{m}} > 0$ gives $\vn = W^{-1}\mathbf{m}$; expanding $\vn_u \times \vn_v = \bigl(W^{-1}\mathbf{m}_u + {(W^{-1})}_u\mathbf{m}\bigr) \times \bigl(W^{-1}\mathbf{m}_v + {(W^{-1})}_v\mathbf{m}\bigr)$ and dotting with $\vn = W^{-1}\mathbf{m}$ kills every term containing $\mathbf{m}$ as a cross-product factor, avoiding differentiating the square root $W$:
 \begin{equation}\label{eq:s3-unnormalized-normal}
   (\vn_u \times \vn_v) \cdot \vn = \frac{(\mathbf{m}_u \times \mathbf{m}_v) \cdot \mathbf{m}}{\abs{\mathbf{m}}^3},
@@ -129,7 +129,7 @@ Coincidence, or must \emph{every} pair of isometric surfaces share the same $K$-
 
 \begin{remark}[Historical note]
 Article~1 of Gauss's \emph{Disquisitiones} \parencite{gauss1828} opens with the auxiliary unit sphere whose points represent directions in space, a device inspired by the astronomer's celestial sphere.
-In the translation of Morehead and Hiltebeitel \parencite{gauss1902translation}: ``Investigations, in which the directions of various straight lines in space are to be considered, attain a high degree of clearness and simplicity if we employ, as an auxiliary, a sphere of unit radius\dots.''
+In the translation of Morehead and Hiltebeitel \parencite{gauss1902translation}: ``Investigations, in which the directions of various straight lines in space are to be considered, attain a high degree of clearness and simplicity if we employ, as an auxiliary, a sphere of unit radius\dots''.
 Gauss called the spherical image area of a region its \emph{curvatura integra} (total curvature) and $K$ the \emph{mensura curvaturae} (measure of curvature).
 \end{remark}
 

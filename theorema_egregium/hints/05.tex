@@ -6,8 +6,8 @@ By the $2 \times 2$ inverse formula, $g^{11} = G/(EG - F^2)$, $g^{12} = g^{21} =
 When $F = 0$, $(g^{ij}) = \diag(1/E, 1/G)$.
 
 \paragraph{\Cref{ex:s5-length-area}.}
-(a) By bilinearity, $v \cdot w = g_{ij}v^i w^j$, giving angle cosine $(g_{ij}v^i w^j)/\allowbreak\sqrt{(g_{kl}v^k v^l)(g_{pq}w^p w^q)}$ when $v, w \neq \mathbf{0}$; along $\gamma(t) = \vx(u^1(t), u^2(t))$, $\gamma'(t) = \dot u^i(t)\vx_i$ gives length $\int_a^b \sqrt{g_{ij}\dot u^i(t)\dot u^j(t)}\,dt$.
-(b) Since $\abs{\vx_1 \times \vx_2} = \sqrt{EG - F^2} = \sqrt{\det g}$ and $\vx$ is injective on $R$, the area of $\vx(R)$ is $\iint_R \sqrt{\det g}\,du^1\,du^2$.
+(a) By bilinearity, $\tilde{w} \cdot w = g_{ij}\tilde{w}^i w^j$, so when $\tilde{w}, w \neq \mathbf{0}$ the angle cosine is $(g_{ij}\tilde{w}^i w^j)/\allowbreak\bigl(\sqrt{g_{kl}\tilde{w}^k \tilde{w}^l}\allowbreak\sqrt{g_{pq}w^p w^q}\bigr)$; along $\gamma(t) = \vx(u^1(t), u^2(t))$, $\gamma'(t) = \dot u^i(t)\vx_i$ gives length $\int_a^b \sqrt{g_{ij}\dot u^i(t)\dot u^j(t)}\,dt$.
+(b) Since $\abs{\vx_1 \times \vx_2} = \sqrt{EG - F^2} = \sqrt{\det g}$ and $\vx$ is injective on $\Omega$, the area of $R = \vx(\Omega)$ is $\iint_\Omega \sqrt{\det g}\,du^1\,du^2$.
 
 \paragraph{\Cref{ex:s5-K-det-h}.}
 Expanding $h_i{}^k = g^{k1}h_{1i} + g^{k2}h_{2i}$ gives $h_1{}^1 = (GL - FM)/(EG - F^2)$, $h_2{}^1 = (GM - FN)/(EG - F^2)$, $h_1{}^2 = (EM - FL)/(EG - F^2)$, and $h_2{}^2 = (EN - FM)/(EG - F^2)$, matching \cref{prop:weingarten-matrix}.

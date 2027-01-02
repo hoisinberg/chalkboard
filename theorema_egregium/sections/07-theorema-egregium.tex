@@ -41,7 +41,7 @@ Substitute \cref{eq:gauss-formulas} for $\vx_{11}$, $\vx_{12} = \vx_{21}$, and $
 \vx_{121} &= \bigl[(\Gamma^1_{12})_u + \Gamma^1_{12}\Gamma^1_{11} + \Gamma^2_{12}\Gamma^1_{12} - M h_1{}^1\bigr]\vx_1 \nonumber \\
 &\quad + \bigl[(\Gamma^2_{12})_u + \Gamma^1_{12}\Gamma^2_{11} + \Gamma^2_{12}\Gamma^2_{12} - M h_1{}^2\bigr]\vx_2 + \bigl[M_u + \Gamma^1_{12}L + \Gamma^2_{12}M\bigr]\vn. \label{eq:s7-x121-expanded}
 \end{align}
-Since $(\vx_1, \vx_2, \vn)$ is a basis of $\R^3$ (\cref{lem:s6-moving-frame}), $\vx_{112} = \vx_{121}$ holds if and only if all three components in \cref{eq:s7-x112-expanded,eq:s7-x121-expanded} match.
+Since $(\vx_1, \vx_2, \vn)$ is a basis of $\R^3$ (\cref{sec:christoffel}), $\vx_{112} = \vx_{121}$ holds if and only if all three components in \cref{eq:s7-x112-expanded,eq:s7-x121-expanded} match.
 Equating the $\vx_2$-components and isolating the $h$-terms on the left yields
 \begin{equation}\label{eq:s7-lh-mh}
 -(L h_2{}^2 - M h_1{}^2) = (\Gamma^2_{12})_u - (\Gamma^2_{11})_v + \Gamma^1_{12}\Gamma^2_{11} + \Gamma^2_{12}\Gamma^2_{12} - \Gamma^2_{11}\Gamma^2_{22} - \Gamma^1_{11}\Gamma^2_{12}.
@@ -55,7 +55,7 @@ using $K = (LN - M^2)/(EG - F^2)$ (\cref{eq:K-LMN}, \cref{eq:K-det-h}).
 Substituting $L h_2{}^2 - M h_1{}^2 = EK$ into \cref{eq:s7-lh-mh} gives \cref{eq:gauss-equation}.
 \end{proof}
 
-As a quick check on the unit sphere ($E = \cos^2 v$, $F = 0$, $G = 1$, $\abs{v} < \pi/2$), the only nonzero Christoffel symbols are $\Gamma^2_{11} = \sin v\cos v$ and $\Gamma^1_{12} = \Gamma^1_{21} = -\tan v$ (\cref{ex:s6-sphere-revolution}).
+As a quick check on the unit sphere ($E = \cos^2 v$, $F = 0$, $G = 1$, $\abs{v} < \pi/2$), \cref{eq:christoffel-orthogonal} (\cref{sec:christoffel}) gives $\Gamma^2_{11} = \sin v\cos v$ and $\Gamma^1_{12} = \Gamma^1_{21} = -\tan v$ as the only nonzero Christoffel symbols.
 The right-hand side of \cref{eq:gauss-equation} becomes $-(\sin v\cos v)_v + (-\tan v)(\sin v\cos v) = -(\cos^2 v - \sin^2 v) - \sin^2 v = -\cos^2 v$, so $-(\cos^2 v)K = -\cos^2 v$ and $K = 1$.
 (Equating the $\vx_1$-components instead gives a formula for $FK$---\cref{ex:s7-x112-full}---which collapses to $0 = 0$ whenever $F = 0$, whereas $E = \abs{\vx_u}^2 > 0$ never vanishes on a regular patch.)
 
@@ -69,7 +69,7 @@ Consequently, if two smooth regular patches $\vx, \tilde{\vx}\colon U \to \R^3$ 
 \begin{proof}
 Regularity of $\vx$ implies $\vx_u \times \vx_v \neq \mathbf{0}$, so $\vx_u \neq \mathbf{0}$ and $E = \abs{\vx_u}^2 > 0$ everywhere on $U$.
 Dividing the Gauss equation (\cref{eq:gauss-equation}) by $-E$ expresses $K$ in terms of $E$, the Christoffel symbols $\Gamma^k_{ij}$, and the derivatives $(\Gamma^2_{12})_u$ and $(\Gamma^2_{11})_v$.
-By \cref{lem:christoffel} (and explicitly \cref{eq:s6-christoffel-efg}), each $\Gamma^k_{ij}$ is a smooth rational function of $E, F, G$ and their first partial derivatives with denominator $2(EG - F^2) > 0$; differentiating $\Gamma^2_{12}$ and $\Gamma^2_{11}$ once more expresses $K$ solely in terms of $E, F, G$ and their first and second partial derivatives, so $K$ is intrinsic (\cref{def:intrinsic}).
+By \cref{lem:christoffel} (and the explicit $E, F, G$ formulas in \cref{sec:christoffel}), each $\Gamma^k_{ij}$ is a smooth rational function of $E, F, G$ and their first partial derivatives with denominator $2(EG - F^2) > 0$; differentiating $\Gamma^2_{12}$ and $\Gamma^2_{11}$ once more expresses $K$ solely in terms of $E, F, G$ and their first and second partial derivatives, so $K$ is intrinsic (\cref{def:intrinsic}).
 
 If $\vx, \tilde{\vx}\colon U \to \R^3$ are isometric, then $E = \tilde{E}$, $F = \tilde{F}$, and $G = \tilde{G}$ on $U$ by \cref{prop:isometry-efg}.
 All partial derivatives of their metric coefficients therefore match, so $\Gamma^k_{ij} = \tilde{\Gamma}^k_{ij}$ by \cref{lem:christoffel}, and \cref{eq:gauss-equation} yields $K = \tilde{K}$ throughout $U$.
@@ -95,7 +95,7 @@ M_v - N_u &= L\Gamma^1_{22} + M(\Gamma^2_{22} - \Gamma^1_{12}) - N\Gamma^2_{12}.
 \end{aligned}
 \end{equation}
 Together with the Gauss equation (\cref{eq:gauss-equation}), these exhaust the third-derivative compatibility conditions of $\vx$.
-By \emph{Bonnet's theorem} (see do~Carmo~\parencite{docarmo2016} or \textcite{struik1961}), any smooth functions $E, F, G$ ($E > 0$, $EG - F^2 > 0$) and $L, M, N$ on a simply connected open set $U \subset \R^2$ satisfying \cref{eq:gauss-equation,eq:s7-codazzi-explicit}---with $\Gamma^k_{ij}$ defined from $E, F, G$ by \cref{eq:s6-christoffel-efg} and $K = (LN - M^2)/(EG - F^2)$---arise as the first and second fundamental forms of a regular surface patch $\vx\colon U \to \R^3$, unique up to a proper (orientation-preserving) rigid motion of $\R^3$.
+By \emph{Bonnet's theorem} (see do~Carmo~\parencite{docarmo2016} or \textcite{struik1961}), any smooth functions $E, F, G$ ($E > 0$, $EG - F^2 > 0$) and $L, M, N$ on a simply connected open set $U \subset \R^2$ satisfying \cref{eq:gauss-equation,eq:s7-codazzi-explicit}---with $\Gamma^k_{ij}$ defined from $E, F, G$ by \cref{lem:christoffel} (\cref{sec:christoffel}) and $K = (LN - M^2)/(EG - F^2)$---arise as the first and second fundamental forms of a regular surface patch $\vx\colon U \to \R^3$, unique up to a proper (orientation-preserving) rigid motion of $\R^3$.
 \end{remark}
 
 \subsection{Orthogonal Coordinates and Historical Note}
@@ -141,11 +141,11 @@ Derive the companion formula for $-GK$ from the $\vx_1$-components of $\vx_{221}
 \end{exercise}
 
 \begin{exercise}\label{ex:s7-orthogonal-derivation}
-Derive \cref{cor:orthogonal} directly without Christoffel symbols using the unit tangents $\mathbf{e}_1 = \vx_u/\sqrt{E}$ and $\mathbf{e}_2 = \vx_v/\sqrt{G}$ when $F = 0$:
+Derive \cref{cor:orthogonal} directly without Christoffel symbols using the unit tangents $e_1 = \vx_u/\sqrt{E}$ and $e_2 = \vx_v/\sqrt{G}$ when $F = 0$:
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
-\item Differentiate $\vx_u \cdot \vx_v = 0$, $\vx_u \cdot \vx_u = E$, and $\vx_v \cdot \vx_v = G$ to show $(\mathbf{e}_1)_u \cdot \mathbf{e}_2 = -E_v/(2\sqrt{EG})$ and $(\mathbf{e}_1)_v \cdot \mathbf{e}_2 = G_u/(2\sqrt{EG})$.
-\item Use $(\mathbf{e}_1)_{vu} = (\mathbf{e}_1)_{uv}$ to show $\bigl((\mathbf{e}_1)_v \cdot \mathbf{e}_2\bigr)_u - \bigl((\mathbf{e}_1)_u \cdot \mathbf{e}_2\bigr)_v = (\mathbf{e}_1)_v \cdot (\mathbf{e}_2)_u - (\mathbf{e}_1)_u \cdot (\mathbf{e}_2)_v$.
-\item Expand $(\mathbf{e}_i)_w$ in $(\mathbf{e}_1, \mathbf{e}_2, \vn)$ to evaluate the right-hand side of (b) as $-(LN - M^2)/\sqrt{EG} = -\sqrt{EG}\,K$, and deduce \cref{eq:s7-orthogonal-formula}.
+\item Differentiate $\vx_u \cdot \vx_v = 0$, $\vx_u \cdot \vx_u = E$, and $\vx_v \cdot \vx_v = G$ to show $(e_1)_u \cdot e_2 = -E_v/(2\sqrt{EG})$ and $(e_1)_v \cdot e_2 = G_u/(2\sqrt{EG})$.
+\item Use $(e_1)_{vu} = (e_1)_{uv}$ to show $\bigl((e_1)_v \cdot e_2\bigr)_u - \bigl((e_1)_u \cdot e_2\bigr)_v = (e_1)_v \cdot (e_2)_u - (e_1)_u \cdot (e_2)_v$.
+\item Expand $(e_i)_w$ in $(e_1, e_2, \vn)$ to evaluate the right-hand side of (b) as $-(LN - M^2)/\sqrt{EG} = -\sqrt{EG}\,K$, and deduce \cref{eq:s7-orthogonal-formula}.
 \end{enumerate}
 \end{exercise}
 

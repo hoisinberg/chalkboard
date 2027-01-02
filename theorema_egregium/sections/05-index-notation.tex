@@ -31,7 +31,7 @@ Since $\det g > 0$, $g = (g_{ij})$ has a symmetric inverse $g^{-1}$ whose entrie
 \begin{equation}\label{eq:s5-metric-inverse}
   g_{il} g^{lk} = \delta^k_i, \qquad g^{kl} g_{li} = \delta^k_i \qquad (i, k \in \set{1, 2}).
 \end{equation}
-In particular, for any tangent vector $v = v^m\vx_m \in T_p$, contracting the dot products $v \cdot \vx_l = v^m g_{ml}$ with $g^{kl}$ extracts the $k$th basis coordinate in one step: $g^{kl}(v \cdot \vx_l) = g^{kl}g_{lm}v^m = \delta^k_m v^m = v^k$.
+In particular, for any tangent vector $w = w^m\vx_m \in T_p$, contracting the dot products $w \cdot \vx_l = w^m g_{ml}$ with $g^{kl}$ extracts the $k$th basis coordinate in one step: $g^{kl}(w \cdot \vx_l) = g^{kl}g_{lm}w^m = \delta^k_m w^m = w^k$.
 
 \paragraph{The shape operator and dictionary.}
 Applying coordinate extraction to $S(\vx_i)$, which satisfies $S(\vx_i)\cdot\vx_l = h_{il} = h_{li}$, we set $h_i{}^k = g^{kl}h_{li}$ so that \cref{prop:weingarten-matrix} becomes
@@ -47,22 +47,26 @@ Since $S$ has $(k, i)$-entry $h_i{}^k$ in $(\vx_1, \vx_2)$, we have $H = \tfrac{
 
 \begin{table}[htbp]
   \centering
+  \caption{Dictionary between classical notation and index notation ($i, j, k, l \in \set{1, 2}$).}\label{tab:dictionary}
+  \vspace{4pt}
   \begin{tabular}{lll}
-    \textbf{Object} & \textbf{Classical notation} & \textbf{Index notation} \\[3pt]
-    Coordinates & $(u, v)$ & $(u^1, u^2)$ \\
+    \hline
+    \rule{0pt}{2.4ex}Object & Classical notation & Index notation \\[2pt]
+    \hline
+    \rule{0pt}{2.4ex}Coordinates & $(u, v)$ & $(u^1, u^2)$ \\
     Tangent basis & $\vx_u,\ \vx_v$ & $\vx_i = \partial_i\vx$ \\
     Second partials & $\vx_{uu},\ \vx_{uv},\ \vx_{vv}$ & $\vx_{ij} = \partial_j\partial_i\vx = \vx_{ji}$ \\
     Metric coefficients & $E,\ F,\ G$ & $g_{ij} = \vx_i\cdot\vx_j$ \\
     First fundamental form & $\I = E\,du^2 + 2F\,du\,dv + G\,dv^2$ & $\I = g_{ij}\,du^i\,du^j$ \\
-    Metric determinant & $EG - F^2$ & $\det g = g_{11}g_{22} - {(g_{12})}^2$ \\[4pt]
-    Inverse metric & ${\begin{pmatrix} E & F \\ F & G \end{pmatrix}}^{-1}$ & $(g^{ij})$, with $g^{kl}g_{li} = \delta^k_i$ \\[4pt]
+    Metric determinant & $EG - F^2$ & $\det g = g_{11}g_{22} - {(g_{12})}^2$ \\[9pt]
+    Inverse metric & ${\begin{pmatrix} E & F \\ F & G \end{pmatrix}}^{-1}$ & $(g^{ij})$, with $g^{kl}g_{li} = \delta^k_i$ \\[9pt]
     Second-form coefficients & $L,\ M,\ N$ & $h_{ij} = \vx_{ij}\cdot\vn = -\vx_i\cdot\vn_j$ \\
-    Second fundamental form & $\II = L\,du^2 + 2M\,du\,dv + N\,dv^2$ & $\II = h_{ij}\,du^i\,du^j$ \\[4pt]
-    Shape operator & ${\begin{pmatrix} E & F \\ F & G \end{pmatrix}}^{-1}\begin{pmatrix} L & M \\ M & N \end{pmatrix}$ & $S(\vx_i) = -\vn_i = h_i{}^k\vx_k$, $h_i{}^k = g^{kl}h_{li}$ \\[4pt]
-    Mean curvature & $H = \dfrac{EN - 2FM + GL}{2(EG - F^2)}$ & $H = \tfrac{1}{2}h_i{}^i = \tfrac{1}{2}g^{ij}h_{ij}$ \\[5pt]
-    Gaussian curvature & $K = \dfrac{LN - M^2}{EG - F^2}$ & $K = \dfrac{\det h}{\det g}$
+    Second fundamental form & $\II = L\,du^2 + 2M\,du\,dv + N\,dv^2$ & $\II = h_{ij}\,du^i\,du^j$ \\[9pt]
+    Shape operator & ${\begin{pmatrix} E & F \\ F & G \end{pmatrix}}^{-1}\begin{pmatrix} L & M \\ M & N \end{pmatrix}$ & $S(\vx_i) = -\vn_i = h_i{}^k\vx_k$, $h_i{}^k = g^{kl}h_{li}$ \\[13pt]
+    Mean curvature & $H = \dfrac{EN - 2FM + GL}{2(EG - F^2)}$ & $H = \tfrac{1}{2}h_i{}^i = \tfrac{1}{2}g^{ij}h_{ij}$ \\[15pt]
+    Gaussian curvature & $K = \dfrac{LN - M^2}{EG - F^2}$ & $K = \dfrac{\det h}{\det g}$ \\[9pt]
+    \hline
   \end{tabular}
-  \caption{Dictionary between classical notation and index notation ($i, j, k, l \in \set{1, 2}$).}\label{tab:dictionary}
 \end{table}
 
 \subsection*{Exercises}
@@ -74,8 +78,8 @@ Write out $g^{11}, g^{12}, g^{21}, g^{22}$ explicitly in terms of $E, F, G$, ver
 \begin{exercise}\label{ex:s5-length-area}
 Using the Einstein summation convention, translate the formulas from \cref{sec:surfaces} into index notation for:
 \begin{enumerate}[label={(\alph*)}]
-  \item the dot product $v \cdot w$ (and, when $v, w \neq \mathbf{0}$, the angle cosine) of $v = v^i\vx_i$ and $w = w^j\vx_j$, and the length of $\gamma(t) = \vx(u^1(t), u^2(t))$ on $[a, b]$;
-  \item the surface area of $\vx(R)$ over a region $R \subset U$ on which $\vx$ is injective.
+  \item the dot product $\tilde{w} \cdot w$ (and, when $\tilde{w}, w \neq \mathbf{0}$, the angle cosine) of $\tilde{w} = \tilde{w}^i\vx_i$ and $w = w^j\vx_j$, and the length of $\gamma(t) = \vx(u^1(t), u^2(t))$ on $[a, b]$;
+  \item the surface area of $R = \vx(\Omega)$ over a region $\Omega \subset U$ on which $\vx$ is injective.
 \end{enumerate}
 \end{exercise}
 
